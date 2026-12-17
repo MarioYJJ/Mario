@@ -54,7 +54,9 @@ Page({
   },
   next() {
     buzz('light');
-    this.turn = (this.turn + this.dir + this.names.length) % this.names.length;
+    const step = this._nextStep || this.dir;
+    this._nextStep = null;
+    this.turn = (this.turn + step + this.names.length) % this.names.length;
     if (this.turn === 0) this.round++;
     this.screen(null);
     setTimeout(() => this.roll(), 250);
@@ -74,7 +76,14 @@ Page({
       const isPair = d[0] === d[1];
       const is11 = d[0] === 1 && d[1] === 1;
       let title = '', desc = '', btn = '🎲 摇下一把';
-      if (sum === 7) {
+      if (sum === 6) {
+        this._nextStep = -this.dir;
+        const prev = (by - this.dir + this.names.length) % this.names.length;
+        title = '↩️ 和为 6：上一家来摇！';
+        desc = '下一把由上一家 ' + this.names[prev] + ' 摇，摇完没出 6 就按原方向继续往下一家。';
+        btn = '上一家摇';
+        buzz('medium');
+      } else if (sum === 7) {
         title = '🎉 和为 7：往公杯加酒！';
         desc = this.names[by] + ' 往公杯里加酒，加多少自己看着办，加得越多后面的人越惨。';
         btn = '加完了，下一位';

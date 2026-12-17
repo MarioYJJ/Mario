@@ -37,6 +37,6 @@
       </block>
       <button wx:else class="glowbtn" bindtap="roll">🎲 摇骰子</button>
     </view>
-    <view class="mid center" style="margin-top:36rpx;line-height:1.9">和为7加酒 · 和为8喝一半 · 和为9喝光<text>\n</text>对子调方向 · 两个1指定一人喝</view>
+    <view class="mid center" style="margin-top:36rpx;line-height:1.9">和为6上一家摇 · 和为7加酒 · 和为8喝一半 · 和为9喝光<text>\n</text>对子调方向 · 两个1指定一人喝</view>
   </block>
 </view>
