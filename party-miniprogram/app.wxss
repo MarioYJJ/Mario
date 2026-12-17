@@ -272,3 +272,10 @@ view, text, button, input { box-sizing: border-box; }
   .wrap, .gwrap { max-width: 520px; margin: 0 auto; }
   .card { width: calc(33.333% - 18rpx); }
 }
+
+/* 主页卡片改真网格，两列自适应不再挤成一列 */
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26rpx; }
+.card { width: auto; }
+@media (min-width: 500px) {
+  .grid { grid-template-columns: 1fr 1fr 1fr; }
+}
