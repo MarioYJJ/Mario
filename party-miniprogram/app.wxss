@@ -282,4 +282,4 @@ view, text, button, input { box-sizing: border-box; }
 
 /* 玩家名字输入框改两列网格 */
 .namegrid { display: grid; grid-template-columns: 1fr 1fr; gap: 18rpx; }
-.nameinput { width: auto; }
+.nameinput { width: 100%; }
