@@ -292,3 +292,8 @@ view, text, button, input { box-sizing: border-box; }
 /* 华为微信兼容：不用 grid/gap，百分比两列 */
 .grid { display: flex; flex-wrap: wrap; justify-content: space-between; }
 .card { width: 48%; margin-bottom: 26rpx; }
+
+/* 华为盒模型兼容：卡片宽度含内边距 */
+.card { box-sizing: border-box; width: 47%; }
+.nameinput { box-sizing: border-box; }
+.panel { box-sizing: border-box; }
