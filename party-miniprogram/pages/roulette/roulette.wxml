@@ -8,7 +8,7 @@
     <view class="fhint">{{hint}}<view wx:if="{{hintSub}}" class="fhint-sub">{{hintSub}}</view></view>
     <view wx:if="{{count}}" class="fcount">{{count}}</view>
     <view wx:for="{{rings}}" wx:key="id"
-          class="fring {{done ? (item.win ? 'win' : 'lose') : ''}}"
+          class="fring {{item.hop ? 'hop' : (done && !item.win && hint.indexOf('选谁') < 0 ? 'lose' : (item.win ? 'win' : ''))}}"
           style="left:{{item.x}}px;top:{{item.y}}px;border-color:{{item.color}};background:{{item.color}}33;box-shadow:0 0 68rpx {{item.color}}">
       <view class="fring-inner"></view>
     </view>

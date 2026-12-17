@@ -48,3 +48,4 @@
   .fring { width: 168rpx; height: 168rpx; margin: -84rpx 0 0 -84rpx; }
   .fcount { font-size: 180rpx; }
 }
+.fring.hop { transform: scale(1.28); opacity: 1; }

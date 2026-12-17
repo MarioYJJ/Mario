@@ -29,7 +29,7 @@ Page({
   draw() {
     const rings = Object.keys(this.pts).map(id => {
       const p = this.pts[id];
-      return { id, x: p.x, y: p.y, color: p.color, win: !!p.win };
+      return { id, x: p.x, y: p.y, color: p.color, win: !!p.win, hop: !!p.hop };
     });
     this.setData({ rings, done: this.done });
   },
@@ -56,16 +56,34 @@ Page({
           this.timer = null;
           const ids = Object.keys(this.pts);
           if (ids.length < 2) { this.setData({ count: 0 }); this.maybeStart(); return; }
-          const winId = ids[Math.floor(Math.random() * ids.length)];
-          this.pts[winId].win = true;
+          this.setData({ count: 0, hint: '选谁呢…选谁呢…', hintSub: '' });
           this.done = true;
-          this.setData({
-            count: 0,
-            hint: '🎯 选中的就是你，喝酒！',
-            hintSub: '全部松手自动重开'
-          });
-          this.draw();
-          buzz('long');
+          const hops = 10 + Math.floor(Math.random() * 6);
+          let h = 0, delay = 90;
+          const hop = () => {
+            const cur = Object.keys(this.pts);
+            if (cur.length === 0) return;
+            cur.forEach(id => { this.pts[id].hop = false; });
+            if (h >= hops) {
+              const winId = cur[Math.floor(Math.random() * cur.length)];
+              this.pts[winId].win = true;
+              this.setData({
+                hint: '🎯 选中的就是你，喝酒！',
+                hintSub: '全部松手自动重开'
+              });
+              this.draw();
+              buzz('long');
+              return;
+            }
+            const id = cur[h % cur.length];
+            this.pts[id].hop = true;
+            this.draw();
+            buzz('light');
+            h++;
+            delay = Math.min(320, delay * 1.18);
+            this._hopTimer = setTimeout(hop, delay);
+          };
+          hop();
         }
       }, 1000);
     } else {
@@ -84,7 +102,8 @@ Page({
         x: t.clientX - rect.left,
         y: t.clientY - rect.top,
         color: old ? old.color : COLORS[Object.keys(next).length % COLORS.length],
-        win: old ? old.win : false
+        win: old ? old.win : false,
+        hop: old ? old.hop : false
       };
     });
     const countChanged = touches.length !== this.lastFingerCount;
