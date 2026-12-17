@@ -288,3 +288,7 @@ view, text, button, input { box-sizing: border-box; }
 .namegrid { display: flex; flex-wrap: wrap; justify-content: space-between; }
 .namecell { width: 48%; margin-bottom: 18rpx; }
 .nameinput { width: 100%; }
+
+/* 华为微信兼容：不用 grid/gap，百分比两列 */
+.grid { display: flex; flex-wrap: wrap; justify-content: space-between; }
+.card { width: 48%; margin-bottom: 26rpx; }
