@@ -1,0 +1,16 @@
+<import src="../../templates/bg.wxml" />
+<template is="bg" data="{{wallpaper}}" />
+<template is="ghead" data="{{statusH, title, sub}}" />
+<view class="fingerwrap" style="padding-top:{{statusH + 64}}px">
+  <view class="fingerzone" id="fzone"
+        catchtouchstart="onTouch" catchtouchmove="onTouch"
+        catchtouchend="onTouch" catchtouchcancel="onTouch">
+    <view class="fhint">{{hint}}<view wx:if="{{hintSub}}" class="fhint-sub">{{hintSub}}</view></view>
+    <view wx:if="{{count}}" class="fcount">{{count}}</view>
+    <view wx:for="{{rings}}" wx:key="id"
+          class="fring {{done ? (item.win ? 'win' : 'lose') : ''}}"
+          style="left:{{item.x}}px;top:{{item.y}}px;border-color:{{item.color}};background:{{item.color}}33;box-shadow:0 0 68rpx {{item.color}}">
+      <view class="fring-inner"></view>
+    </view>
+  </view>
+</view>

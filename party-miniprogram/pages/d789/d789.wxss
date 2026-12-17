@@ -1,0 +1,2 @@
+.bigdice { gap: 36rpx; margin: 52rpx 0; }
+.rt { font-size: 42rpx; font-weight: 900; }

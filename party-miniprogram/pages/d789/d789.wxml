@@ -1,0 +1,40 @@
+<import src="../../templates/bg.wxml" />
+<template is="bg" data="{{wallpaper}}" />
+<template is="ghead" data="{{statusH, title, sub}}" />
+<view class="gwrap" style="padding-top:{{statusH + 64}}px">
+
+  <view wx:if="{{phase === 'setup'}}" class="panel glass center">
+    <view class="big">几个人玩？</view>
+    <view class="stepper">
+      <view class="stepbtn" bindtap="minus">−</view>
+      <view class="num">{{n}}</view>
+      <view class="stepbtn" bindtap="plus">+</view>
+    </view>
+    <view class="mid">名字可以不填，默认玩家1、玩家2……<text>\n</text>座位顺序就按下面的顺序排</view>
+    <view class="namegrid">
+      <input wx:for="{{inputs}}" wx:key="index" class="nameinput" maxlength="8"
+             placeholder="玩家{{index + 1}}" placeholder-class="name-ph"
+             value="{{item}}" data-i="{{index}}" bindinput="onName" />
+    </view>
+    <button class="glowbtn" bindtap="start">开始游戏 🍻</button>
+  </view>
+
+  <block wx:else>
+    <view class="panel glass center" style="padding:60rpx 44rpx">
+      <view wx:if="{{!result}}" class="big">轮到 <text class="pink">{{turnName}}</text> 摇骰子</view>
+      <view wx:else class="big">{{result.byName}} 摇出了</view>
+      <view class="dicerow bigdice {{rolling ? 'tumbling' : ''}}">
+        <view wx:for="{{dice}}" wx:key="index" class="die-wrap">
+          <template is="die" data="{{die: item, big: true}}" />
+        </view>
+      </view>
+      <block wx:if="{{result}}">
+        <view class="rt">{{result.title}}</view>
+        <view class="mid" style="margin:12rpx 0 32rpx">{{result.desc}}</view>
+        <button class="glowbtn" bindtap="next">{{result.btn}}</button>
+      </block>
+      <button wx:else class="glowbtn" bindtap="roll">🎲 摇骰子</button>
+    </view>
+    <view class="mid center" style="margin-top:36rpx;line-height:1.9">和为7加酒 · 和为8喝一半 · 和为9喝光<text>\n</text>对子调方向 · 两个1指定一人喝</view>
+  </block>
+</view>

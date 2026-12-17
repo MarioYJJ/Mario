@@ -1,0 +1,35 @@
+<import src="../../templates/bg.wxml" />
+<template is="bg" data="{{wallpaper}}" />
+<view class="wrap" style="padding-top:{{statusH + 34}}px">
+  <view class="eyebrow">Party Night</view>
+  <view class="h1">酒桌派对</view>
+  <view class="sub">一桌人，一个手机，今晚不冷场。</view>
+  <view style="height:44rpx"></view>
+  <view class="setrow glass">
+    <view>
+      <view class="t">震动</view>
+      <view class="d">抽中、爆炸等关键时刻震一下</view>
+    </view>
+    <view class="sw {{vibrate ? 'on' : ''}}" bindtap="toggleVibrate"><view class="knob"></view></view>
+  </view>
+  <view class="setrow glass">
+    <view>
+      <view class="t">壁纸</view>
+      <view class="d">从相册选一张图片做背景</view>
+    </view>
+    <view class="chip" bindtap="pickBg">选取图片</view>
+  </view>
+  <view class="setrow glass">
+    <view>
+      <view class="t">恢复极光背景</view>
+      <view class="d">回到默认的绿色极光</view>
+    </view>
+    <view class="chip" bindtap="resetBg">恢复</view>
+  </view>
+  <view class="footer">酒桌派对<text>\n</text>设置会自动保存</view>
+</view>
+<view class="nav">
+  <view class="navpill {{navRight ? 'right' : ''}}"></view>
+  <view class="navbtn {{navRight ? '' : 'on'}}" bindtap="goHome">🍻 游戏</view>
+  <view class="navbtn {{navRight ? 'on' : ''}}">⚙️ 设置</view>
+</view>

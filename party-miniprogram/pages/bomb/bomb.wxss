@@ -1,0 +1,86 @@
+.bombnum { font-size: 128rpx; font-weight: 900; margin: 28rpx 0 8rpx; }
+.slider-labels { display: flex; justify-content: space-between; }
+.bombwrap {
+  position: relative; z-index: 1; height: 100vh;
+  display: flex; flex-direction: column;
+  padding-left: 36rpx; padding-right: 36rpx; padding-bottom: 40rpx;
+}
+.bgrid {
+  flex: 1; display: grid; gap: 12rpx; margin: 16rpx 0;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(9, 1fr);
+}
+.balloon {
+  display: flex; align-items: center; justify-content: center;
+  transition: transform .18s, opacity .18s;
+}
+.balloon:active { transform: scale(.9); }
+.bln {
+  position: relative; width: 106rpx; height: 106rpx; border-radius: 50%;
+  background: radial-gradient(circle at 32% 26%, #f0f9ff, #bae6fd 30%, #7dd3fc 62%, #0284c7);
+  box-shadow: inset -16rpx -20rpx 36rpx rgba(2,60,110,.45), 0 20rpx 36rpx rgba(0,0,0,.4), 0 0 28rpx rgba(125,211,252,.35);
+}
+.bln-shine {
+  position: absolute; top: 12%; left: 20%; width: 26%; height: 18%;
+  border-radius: 50%; background: rgba(255,255,255,.85);
+}
+.bln-knob {
+  position: absolute; top: -4%; right: 12%; width: 17%; height: 17%; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #e0f2fe, #38bdf8);
+  box-shadow: inset -4rpx -4rpx 8rpx rgba(0,60,100,.5);
+}
+/* explosion: five flame tongues + white-hot core */
+.fireball { position: relative; width: 118rpx; height: 118rpx; animation: fireout .8s ease-out forwards; }
+.flame {
+  position: absolute; bottom: 6%; left: 50%; width: 52%; height: 88%; margin-left: -26%;
+  background: linear-gradient(0deg, #dc2626 0%, #f97316 45%, #fbbf24 78%, rgba(253,224,71,0) 100%);
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  transform-origin: 50% 100%;
+  animation: flick .34s ease-in-out infinite alternate;
+}
+.flame.f1 { transform: rotate(-26deg) scale(.72); }
+.flame.f2 { transform: rotate(-12deg) scale(.92); animation-delay: .07s; }
+.flame.f3 { transform: rotate(0deg) scale(1.05); animation-delay: .13s; }
+.flame.f4 { transform: rotate(13deg) scale(.9); animation-delay: .05s; }
+.flame.f5 { transform: rotate(27deg) scale(.7); animation-delay: .16s; }
+.firecore {
+  position: absolute; bottom: 4%; left: 50%; width: 56%; height: 52%; margin-left: -28%;
+  background: radial-gradient(circle at 50% 78%, #fffbe6 0%, #fde68a 38%, rgba(251,191,36,0) 78%);
+  border-radius: 50%;
+}
+@keyframes flick { from { opacity: .92; } to { opacity: 1; } }
+@keyframes fireout {
+  0% { transform: scale(.35); opacity: 1; }
+  30% { transform: scale(1.5); opacity: 1; }
+  72% { transform: scale(1.42) translateY(-16rpx); opacity: .95; }
+  100% { transform: scale(1.3) translateY(-40rpx); opacity: 0; }
+}
+/* white line-art skull, slightly smaller than a balloon */
+.skull { position: relative; width: 84rpx; height: 92rpx; animation: skullin .45s cubic-bezier(.34,1.56,.64,1); }
+@keyframes skullin {
+  from { transform: scale(.3) rotate(-14deg); opacity: 0; }
+  to { transform: scale(1) rotate(0); opacity: 1; }
+}
+.sk-cranium {
+  position: absolute; top: 0; left: 4rpx; width: 76rpx; height: 66rpx;
+  border: 4rpx solid #f1f5f9; border-radius: 50% 50% 42% 42%;
+}
+.sk-eye {
+  position: absolute; top: 28rpx; width: 16rpx; height: 16rpx;
+  border: 4rpx solid #f1f5f9; border-radius: 50%;
+}
+.sk-eye.left { left: 18rpx; }
+.sk-eye.right { right: 18rpx; }
+.sk-nose {
+  position: absolute; top: 50rpx; left: 50%; transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 7rpx solid transparent; border-right: 7rpx solid transparent;
+  border-bottom: 12rpx solid #f1f5f9;
+}
+.sk-jaw {
+  position: absolute; bottom: 0; left: 16rpx; width: 52rpx; height: 28rpx;
+  border: 4rpx solid #f1f5f9; border-radius: 0 0 14rpx 14rpx;
+  display: flex; justify-content: space-evenly; align-items: flex-start;
+}
+.sk-tooth { width: 4rpx; height: 16rpx; background: #f1f5f9; }
+.againbtn { margin-top: 8rpx; }

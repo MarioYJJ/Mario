@@ -1,0 +1,24 @@
+<import src="../../templates/bg.wxml" />
+<template is="bg" data="{{wallpaper}}" />
+<view class="wrap" style="padding-top:{{statusH + 34}}px">
+  <view class="eyebrow">Party Night</view>
+  <view class="h1">酒桌派对</view>
+  <view class="sub">一桌人，一个手机，今晚不冷场。</view>
+  <view class="chips">
+    <view wx:for="{{cats}}" wx:key="*this" class="chip {{cat === item ? 'on' : ''}}" data-cat="{{item}}" bindtap="pickCat">{{item}}</view>
+  </view>
+  <view class="grid">
+    <view wx:for="{{list}}" wx:key="id" class="card glass" data-id="{{item.id}}" bindtap="openGame">
+      <view class="orb" style="background:linear-gradient(150deg,{{item.c1}},{{item.c2}})">
+        <image src="/images/{{item.icon}}" mode="aspectFit"></image>
+      </view>
+      <view class="name">{{item.name}}</view>
+    </view>
+  </view>
+  <view class="footer">新游戏做一款上一款<text>\n</text>适量饮酒，快乐至上</view>
+</view>
+<view class="nav">
+  <view class="navpill {{navRight ? 'right' : ''}}"></view>
+  <view class="navbtn {{navRight ? '' : 'on'}}">🍻 游戏</view>
+  <view class="navbtn {{navRight ? 'on' : ''}}" bindtap="goSettings">⚙️ 设置</view>
+</view>

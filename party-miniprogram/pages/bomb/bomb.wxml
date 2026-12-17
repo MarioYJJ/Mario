@@ -1,0 +1,34 @@
+<import src="../../templates/bg.wxml" />
+<template is="bg" data="{{wallpaper}}" />
+<template is="ghead" data="{{statusH, title, sub}}" />
+
+<view wx:if="{{phase === 'setup'}}" class="gwrap" style="padding-top:{{statusH + 64}}px">
+  <view class="panel glass center">
+    <view class="big">藏几个炸弹？</view>
+    <view class="bombnum">{{bombs}}</view>
+    <slider min="1" max="30" value="{{bombs}}" activeColor="#ec4899" backgroundColor="rgba(255,255,255,.18)"
+            block-size="26" bindchanging="onSlider" bindchange="onSlider" />
+    <view class="mid slider-labels"><text>1 个</text><text>30 个</text></view>
+    <view style="height:32rpx"></view>
+    <button class="glowbtn" bindtap="start">开始游戏 🎈</button>
+  </view>
+</view>
+
+<view wx:else class="bombwrap" style="padding-top:{{statusH + 64}}px">
+  <view class="bgrid">
+    <view wx:for="{{cells}}" wx:key="index" class="balloon" data-i="{{index}}" bindtap="tapCell">
+      <view wx:if="{{item.state === 0}}" class="bln"><view class="bln-shine"></view><view class="bln-knob"></view></view>
+      <view wx:elif="{{item.state === 2}}" class="fireball">
+        <view class="flame f1"></view><view class="flame f2"></view><view class="flame f3"></view>
+        <view class="flame f4"></view><view class="flame f5"></view><view class="firecore"></view>
+      </view>
+      <view wx:elif="{{item.state === 3}}" class="skull">
+        <view class="sk-cranium"></view>
+        <view class="sk-eye left"></view><view class="sk-eye right"></view>
+        <view class="sk-nose"></view>
+        <view class="sk-jaw"><view class="sk-tooth"></view><view class="sk-tooth"></view><view class="sk-tooth"></view></view>
+      </view>
+    </view>
+  </view>
+  <button wx:if="{{over}}" class="glowbtn againbtn" bindtap="again">炸弹全引爆了，再来一局</button>
+</view>

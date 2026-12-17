@@ -1,0 +1,28 @@
+<import src="../../templates/bg.wxml" />
+<template is="bg" data="{{wallpaper}}" />
+<template is="ghead" data="{{statusH, title, sub}}" />
+<view class="gwrap" style="padding-top:{{statusH + 64}}px">
+  <view class="cupstage {{stageOpen ? 'open' : ''}}"
+        catchtouchstart="onTouchStart" catchtouchmove="onTouchMove"
+        catchtouchend="onTouchEnd" catchtouchcancel="onTouchEnd">
+    <view class="cupdice">
+      <view wx:for="{{dice}}" wx:key="index" class="die-wrap">
+        <template is="die" data="{{die: item, delay: index * 50}}" />
+      </view>
+    </view>
+    <view class="dicecup {{shaking ? 'shaking' : ''}} {{dragging ? 'dragging' : ''}}"
+          style="transform:translateY(-{{lift}}rpx);opacity:{{cupOpacity}}">
+      <view class="cupskin"></view>
+      <view class="cupshade"></view>
+      <view class="cuplid"><view class="cupknob"></view></view>
+      <view class="cupgold"></view>
+    </view>
+  </view>
+  <view wx:if="{{open}}" class="pchips center-row summary">
+    <view wx:for="{{summary}}" wx:key="p" class="pchip {{item.p === 1 ? 'cur' : ''}}">{{item.p}}点 × {{item.n}}{{item.p === 1 ? '（癞子）' : ''}}</view>
+  </view>
+  <view wx:else class="summary-spacer"></view>
+  <view class="cuphint">{{hint}}</view>
+  <view style="height:24rpx"></view>
+  <button class="glowbtn" bindtap="shake">🎲 摇骰子</button>
+</view>

@@ -1,0 +1,20 @@
+<template name="bg">
+  <view class="aurora"></view>
+  <image wx:if="{{wallpaper}}" class="wallpaper" src="{{wallpaper}}" mode="aspectFill"></image>
+</template>
+
+<template name="ghead">
+  <view class="ghead" style="top:{{statusH + 14}}px">
+    <view class="backbtn" bindtap="goBack">←</view>
+    <view>
+      <view class="gtitle">{{title}}</view>
+      <view class="gsub">{{sub}}</view>
+    </view>
+  </view>
+</template>
+
+<template name="die">
+  <view class="die {{die.red ? 'red' : ''}} {{big ? 'bigdie' : ''}}" style="animation-delay:{{delay || 0}}ms">
+    <view wx:for="{{die.cells}}" wx:key="index" class="pip {{item ? 'on' : ''}} {{die.v === 1 && index === 4 ? 'bigpip' : ''}}"></view>
+  </view>
+</template>

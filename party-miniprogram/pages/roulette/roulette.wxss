@@ -1,0 +1,41 @@
+.fingerwrap {
+  position: relative; z-index: 1; height: 100vh;
+  display: flex; flex-direction: column;
+  padding-left: 36rpx; padding-right: 36rpx; padding-bottom: 40rpx;
+}
+.fingerzone {
+  position: relative; flex: 1; border-radius: 56rpx;
+  background: rgba(255,255,255,.04);
+  border: 2rpx dashed rgba(255,255,255,.16);
+  overflow: hidden;
+}
+.fhint {
+  position: absolute; top: 44rpx; left: 0; right: 0; text-align: center;
+  color: rgba(255,255,255,.65); font-size: 32rpx; font-weight: 700;
+  padding: 0 40rpx; line-height: 1.6; pointer-events: none; z-index: 4;
+}
+.fhint-sub { font-size: 26rpx; font-weight: 500; }
+.fcount {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  font-size: 260rpx; font-weight: 900; pointer-events: none; z-index: 4;
+  text-shadow: 0 0 88rpx rgba(236,72,153,.75);
+}
+.fring {
+  position: absolute; width: 236rpx; height: 236rpx; margin: -118rpx 0 0 -118rpx;
+  border-radius: 50%; pointer-events: none; border: 10rpx solid;
+  animation: fpulse .8s ease-in-out infinite;
+}
+.fring-inner {
+  position: absolute; top: 32rpx; left: 32rpx; right: 32rpx; bottom: 32rpx;
+  border-radius: 50%; border: 6rpx solid rgba(255,255,255,.75);
+}
+.fring.win { animation: fwinner .5s cubic-bezier(.34,1.8,.64,1) both; z-index: 3; }
+.fring.lose { opacity: .16; animation: none; }
+@keyframes fpulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+@keyframes fwinner {
+  from { transform: scale(1); }
+  to { transform: scale(1.55); }
+}

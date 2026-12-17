@@ -1,0 +1,76 @@
+<import src="../../templates/bg.wxml" />
+<template is="bg" data="{{wallpaper}}" />
+<template is="ghead" data="{{statusH, title, sub}}" />
+<view class="gwrap" style="padding-top:{{statusH + 64}}px">
+
+  <!-- setup: roster -->
+  <view wx:if="{{phase === 'setup'}}" class="panel glass center">
+    <view class="big">几个人玩？</view>
+    <view class="stepper">
+      <view class="stepbtn" bindtap="minus">−</view>
+      <view class="num">{{n}}</view>
+      <view class="stepbtn" bindtap="plus">+</view>
+    </view>
+    <view class="mid">名字可以不填，默认玩家1、玩家2……<text>\n</text>座位顺序就按下面的顺序排</view>
+    <view class="namegrid">
+      <input wx:for="{{inputs}}" wx:key="index" class="nameinput" maxlength="8"
+             placeholder="玩家{{index + 1}}" placeholder-class="name-ph"
+             value="{{item}}" data-i="{{index}}" bindinput="onName" />
+    </view>
+    <button class="glowbtn" bindtap="start">开始游戏 🍻</button>
+  </view>
+
+  <!-- draw screen -->
+  <block wx:elif="{{phase === 'draw'}}">
+    <view class="panel glass center">
+      <view class="big">轮到 <text class="pink">{{turnName}}</text> 抽牌</view>
+      <view class="deckstack" bindtap="draw">🍻</view>
+      <view class="mid">点牌堆抽一张</view>
+    </view>
+    <view wx:if="{{hist.length}}" class="panel glass">
+      <view class="mid">已抽的牌</view>
+      <view class="hist">
+        <view wx:for="{{hist}}" wx:key="index" class="histcard {{item.red ? 'red' : ''}}">{{item.suit}}{{item.rank}}</view>
+      </view>
+      <view class="mid" style="margin-top:24rpx">罚酒统计</view>
+      <view class="pchips">
+        <view wx:for="{{names}}" wx:key="index" class="pchip">{{item}} · {{tally[index]}}杯</view>
+      </view>
+    </view>
+    <button class="ghostbtn" bindtap="reshuffle">洗牌重开一局</button>
+    <view class="panel glass" style="margin-top:28rpx">
+      <view class="mid">牌局状态</view>
+      <view class="pchips">
+        <view wx:for="{{status}}" wx:key="index" class="pchip {{item.cur ? 'cur' : ''}}">{{item.text}}</view>
+      </view>
+    </view>
+  </block>
+
+  <!-- card screen -->
+  <block wx:else>
+    <view class="panel glass center">
+      <view class="playcard flipin {{card.red ? 'red' : ''}}">
+        <view class="corner tl">{{card.rank}}<text>\n</text>{{card.suit}}</view>
+        <view class="suitbig">{{card.suit}}</view>
+        <view class="corner br">{{card.rank}}<text>\n</text>{{card.suit}}</view>
+      </view>
+      <view class="rulebox">
+        <view class="rt">{{card.rank}} · {{rule.t}}</view>
+        <view class="mid">{{rule.d}}</view>
+        <view wx:if="{{extra}}" class="mid" style="color:#fcd34d;margin-top:12rpx">{{extra}}</view>
+      </view>
+      <view class="mid">谁喝了点一下记账（可选）</view>
+      <view class="pchips center-row">
+        <view wx:for="{{names}}" wx:key="index" class="pchip" data-i="{{index}}" bindtap="tallyTap">🍺 {{item}} +1杯</view>
+      </view>
+      <button wx:if="{{over}}" class="glowbtn" bindtap="again">本局结束，再来一局</button>
+      <button wx:else class="glowbtn" bindtap="next">抽下一张（{{nextName}}）</button>
+    </view>
+    <view class="panel glass">
+      <view class="mid">牌局状态</view>
+      <view class="pchips">
+        <view wx:for="{{status}}" wx:key="index" class="pchip {{item.cur ? 'cur' : ''}}">{{item.text}}</view>
+      </view>
+    </view>
+  </block>
+</view>

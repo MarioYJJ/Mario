@@ -1,0 +1,39 @@
+.playcard {
+  width: 340rpx; height: 480rpx; margin: 40rpx auto; border-radius: 40rpx;
+  background: linear-gradient(155deg, #ffffff, #e7e7ef);
+  box-shadow: 0 48rpx 100rpx rgba(0,0,0,.6), inset 0 1rpx 0 #fff;
+  position: relative; color: #111827;
+}
+.playcard.red { color: #dc2626; }
+.playcard .corner {
+  position: absolute; font-weight: 900; font-size: 48rpx; line-height: 1.05; text-align: center;
+}
+.playcard .tl { top: 24rpx; left: 28rpx; }
+.playcard .br { bottom: 24rpx; right: 28rpx; transform: rotate(180deg); }
+.playcard .suitbig {
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  display: flex; align-items: center; justify-content: center; font-size: 168rpx;
+}
+@keyframes flipin {
+  from { transform: rotateY(90deg) scale(.9); opacity: .4; }
+  to { transform: rotateY(0) scale(1); opacity: 1; }
+}
+.flipin { animation: flipin .45s cubic-bezier(.32,.72,.24,1); }
+.deckstack {
+  width: 340rpx; height: 480rpx; margin: 40rpx auto; border-radius: 40rpx;
+  position: relative;
+  background: repeating-linear-gradient(45deg, #7c3aed 0 20rpx, #5b21b6 20rpx 40rpx);
+  border: 12rpx solid #f5f5fa;
+  box-shadow: 0 48rpx 100rpx rgba(0,0,0,.6), 16rpx 16rpx 0 rgba(255,255,255,.14), 32rpx 32rpx 0 rgba(255,255,255,.07);
+  display: flex; align-items: center; justify-content: center; font-size: 112rpx;
+  transition: transform .15s;
+}
+.deckstack:active { transform: scale(.96); }
+.rulebox { padding: 36rpx 40rpx; min-height: 208rpx; }
+.rulebox .rt { font-size: 40rpx; font-weight: 900; margin-bottom: 12rpx; }
+.hist { display: flex; gap: 12rpx; flex-wrap: wrap; margin-top: 24rpx; }
+.histcard {
+  font-size: 24rpx; font-weight: 700; padding: 8rpx 16rpx; border-radius: 16rpx;
+  background: rgba(255,255,255,.92); color: #111827;
+}
+.histcard.red { color: #dc2626; }
