@@ -7,7 +7,7 @@ const path = require('path');
 
 (async () => {
   const project = new ci.Project({
-    appid: 'wx7b8e116f735a350d',
+    appid: 'wx734cba33ab23b6a7',
     type: 'miniProgram',
     projectPath: __dirname,
     privateKeyPath: process.env.WX_PRIVATE_KEY_PATH,
