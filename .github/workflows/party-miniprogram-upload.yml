@@ -1,0 +1,51 @@
+name: 酒桌派对小程序自动上传
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'party-miniprogram/**'
+      - '.github/workflows/party-miniprogram-upload.yml'
+  workflow_dispatch:
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # Icons are stored as .png.b64 text in the repo; restore the PNGs.
+      - name: Restore icon PNGs
+        working-directory: party-miniprogram
+        run: |
+          for f in images/*.png.b64; do
+            base64 -d "$f" > "${f%.b64}"
+            rm "$f"
+          done
+          ls -l images
+
+      - name: Install miniprogram-ci
+        working-directory: party-miniprogram
+        run: |
+          npm init -y >/dev/null
+          npm install --no-save miniprogram-ci
+
+      - name: Upload development version
+        working-directory: party-miniprogram
+        env:
+          WX_UPLOAD_PRIVATE_KEY: ${{ secrets.WX_UPLOAD_PRIVATE_KEY }}
+          WX_VERSION: 1.0.${{ github.run_number }}
+          WX_DESC: ${{ github.event.head_commit.message }}
+        run: |
+          if [ -z "$WX_UPLOAD_PRIVATE_KEY" ]; then
+            echo "::error::缺少仓库密钥 WX_UPLOAD_PRIVATE_KEY，请先在仓库 Settings -> Secrets and variables -> Actions 里添加小程序代码上传密钥。"
+            exit 1
+          fi
+          KEY_FILE="$(mktemp)"
+          printf '%s' "$WX_UPLOAD_PRIVATE_KEY" > "$KEY_FILE"
+          WX_PRIVATE_KEY_PATH="$KEY_FILE" node ci-upload.js
+          rm -f "$KEY_FILE"
