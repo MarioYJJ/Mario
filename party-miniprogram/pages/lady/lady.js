@@ -21,13 +21,13 @@ Page({
   data: {
     statusH: 44, wallpaper: '',
     title: '🃏 小姐牌', sub: '扑克酒令 · 4-12人 · 一副牌',
-    phase: 'setup', n: 6, inputs: [],
+    phase: 'setup', n: 2, inputs: [],
     names: [], tally: [], turnName: '', nextName: '',
     hist: [], status: [], card: null, rule: null, extra: '', over: false
   },
   onLoad() {
     const roster = getRoster();
-    const n = Math.min(MAX, Math.max(MIN, roster.length || 6));
+    const n = 2;
     const inputs = [];
     for (let i = 0; i < n; i++) inputs.push(roster[i] || '');
     this.setData(Object.assign(pageBase(), { n, inputs }));

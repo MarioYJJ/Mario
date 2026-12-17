@@ -15,7 +15,7 @@
       <view class="name">{{item.name}}</view>
     </view>
   </view>
-  <view class="footer">新游戏做一款上一款<text>\n</text>适量饮酒，快乐至上 · v1.0.10</view>
+  <view class="footer">新游戏做一款上一款<text>\n</text>适量饮酒，快乐至上 · v1.0.11</view>
 </view>
 <view class="nav">
   <view class="navpill {{navRight ? 'right' : ''}}"></view>

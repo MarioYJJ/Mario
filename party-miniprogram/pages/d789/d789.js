@@ -6,13 +6,13 @@ Page({
   data: {
     statusH: 44, wallpaper: '',
     title: '🍺 789', sub: '3-10人 · 2颗骰 + 一个公杯',
-    phase: 'setup', n: 4, inputs: [],
+    phase: 'setup', n: 2, inputs: [],
     turnName: '', dice: [makeDie(3), makeDie(4)],
     result: null, rolling: false
   },
   onLoad() {
     const roster = getRoster();
-    const n = Math.min(MAX, Math.max(MIN, roster.length || 4));
+    const n = 2;
     const inputs = [];
     for (let i = 0; i < n; i++) inputs.push(roster[i] || '');
     this.setData(Object.assign(pageBase(), { n, inputs }));

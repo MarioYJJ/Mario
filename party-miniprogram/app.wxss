@@ -297,3 +297,8 @@ view, text, button, input { box-sizing: border-box; }
 .card { box-sizing: border-box; width: 47%; }
 .nameinput { box-sizing: border-box; }
 .panel { box-sizing: border-box; }
+
+/* 骰子点数保持正圆，不拉伸 */
+.die .pip::after { flex: 0 0 auto; }
+.die .pip.bigpip::after { width: 34rpx; height: 34rpx; }
+.die.bigdie .pip.bigpip::after { width: 48rpx; height: 48rpx; }
