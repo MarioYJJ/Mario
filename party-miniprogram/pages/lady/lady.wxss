@@ -37,3 +37,17 @@
   background: rgba(255,255,255,.92); color: #111827;
 }
 .histcard.red { color: #dc2626; }
+
+/* 自适应：扑克牌按屏高缩放 */
+.playcard, .deckstack { width: 300rpx; height: 424rpx; margin: 30rpx auto; }
+.playcard .suitbig { font-size: 144rpx; }
+.deckstack { font-size: 96rpx; }
+.rulebox { min-height: 184rpx; padding: 30rpx 34rpx; }
+@media (max-height: 700px) {
+  .playcard, .deckstack { width: 256rpx; height: 362rpx; margin: 22rpx auto; }
+  .playcard .suitbig { font-size: 120rpx; }
+  .rulebox { min-height: 160rpx; }
+}
+@media (max-height: 600px) {
+  .playcard, .deckstack { width: 220rpx; height: 312rpx; }
+}

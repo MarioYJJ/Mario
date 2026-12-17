@@ -217,3 +217,58 @@ view, text, button, input { box-sizing: border-box; }
 }
 .tumbling .die { animation: tumble .45s ease-in-out infinite; }
 .tumbling .die-wrap:nth-child(2) .die { animation-delay: .07s; }
+
+/* ===== 自适应画面：整体缩小 + 按屏幕高度/宽度缩放 ===== */
+.h1 { font-size: 60rpx; }
+.sub { font-size: 27rpx; }
+.wrap { padding: 0 32rpx 200rpx; }
+.gwrap { padding-left: 32rpx; padding-right: 32rpx; }
+.chips { padding: 32rpx 4rpx 26rpx; }
+.chip { padding: 13rpx 30rpx; font-size: 26rpx; }
+.grid { gap: 26rpx; }
+.card { width: calc(50% - 13rpx); padding: 44rpx 26rpx 40rpx; border-radius: 52rpx; }
+.orb { width: 140rpx; height: 140rpx; border-radius: 42rpx; margin-bottom: 28rpx; }
+.orb image { width: 88rpx; height: 88rpx; }
+.card .name { font-size: 38rpx; }
+.glowbtn { font-size: 32rpx; padding: 28rpx; }
+.ghostbtn { font-size: 28rpx; padding: 24rpx; }
+.panel { padding: 36rpx; margin-bottom: 24rpx; }
+.big { font-size: 38rpx; }
+.mid { font-size: 26rpx; }
+.backbtn { width: 76rpx; height: 76rpx; font-size: 34rpx; }
+.gtitle { font-size: 38rpx; }
+.gsub { font-size: 22rpx; }
+.setrow { padding: 32rpx 36rpx; }
+.die { width: 100rpx; height: 100rpx; border-radius: 26rpx; padding: 15rpx; }
+.die.bigdie { width: 152rpx; height: 152rpx; border-radius: 36rpx; padding: 22rpx; }
+.stepper .num { font-size: 68rpx; }
+.stepbtn { width: 84rpx; height: 84rpx; font-size: 42rpx; }
+.nameinput { height: 84rpx; font-size: 28rpx; }
+.navbtn { width: 160rpx; font-size: 26rpx; padding: 19rpx 0; }
+.navpill { width: 160rpx; }
+.navpill.right { transform: translateX(160rpx); }
+.footer { margin-top: 40rpx; }
+@media (max-height: 700px) {
+  .h1 { font-size: 52rpx; }
+  .card { padding: 34rpx 22rpx 30rpx; }
+  .orb { width: 116rpx; height: 116rpx; margin-bottom: 20rpx; }
+  .orb image { width: 74rpx; height: 74rpx; }
+  .card .name { font-size: 34rpx; }
+  .chips { padding: 24rpx 4rpx 20rpx; }
+  .panel { padding: 30rpx; }
+  .glowbtn { padding: 24rpx; }
+  .wrap { padding-bottom: 170rpx; }
+}
+@media (max-height: 600px) {
+  .h1 { font-size: 46rpx; }
+  .sub { font-size: 24rpx; }
+  .card { padding: 26rpx 20rpx 24rpx; }
+  .orb { width: 96rpx; height: 96rpx; margin-bottom: 14rpx; }
+  .orb image { width: 62rpx; height: 62rpx; }
+  .big { font-size: 33rpx; }
+  .die.bigdie { width: 128rpx; height: 128rpx; }
+}
+@media (min-width: 500px) {
+  .wrap, .gwrap { max-width: 520px; margin: 0 auto; }
+  .card { width: calc(33.333% - 18rpx); }
+}

@@ -84,3 +84,14 @@
 }
 .sk-tooth { width: 4rpx; height: 16rpx; background: #f1f5f9; }
 .againbtn { margin-top: 8rpx; }
+
+/* 自适应：气球按格子缩放 */
+.bln { width: 92rpx; height: 92rpx; }
+.fireball { width: 104rpx; height: 104rpx; }
+.skull { width: 74rpx; height: 82rpx; }
+.bombnum { font-size: 108rpx; }
+@media (max-height: 700px) {
+  .bln { width: 78rpx; height: 78rpx; }
+  .fireball { width: 90rpx; height: 90rpx; }
+  .skull { width: 64rpx; height: 70rpx; }
+}

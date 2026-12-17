@@ -68,3 +68,17 @@
 .summary { justify-content: center; margin: 0; min-height: 88rpx; align-items: center; }
 .summary-spacer { height: 88rpx; }
 .cuphint { text-align: center; color: rgba(255,255,255,.65); font-size: 28rpx; min-height: 44rpx; }
+
+/* 自适应：骰盅按屏高缩放 */
+.cupstage { height: 50vh; min-height: 540rpx; }
+.dicecup { width: 420rpx; height: 456rpx; }
+.cupdice { width: 370rpx; gap: 16rpx; }
+@media (max-height: 700px) {
+  .cupstage { height: 46vh; min-height: 460rpx; }
+  .dicecup { width: 360rpx; height: 392rpx; }
+  .cupdice { width: 330rpx; }
+}
+@media (max-height: 600px) {
+  .cupstage { min-height: 400rpx; }
+  .dicecup { width: 312rpx; height: 340rpx; }
+}

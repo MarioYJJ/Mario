@@ -39,3 +39,12 @@
   from { transform: scale(1); }
   to { transform: scale(1.55); }
 }
+
+/* 自适应：指尖光圈缩放 */
+.fring { width: 200rpx; height: 200rpx; margin: -100rpx 0 0 -100rpx; }
+.fcount { font-size: 220rpx; }
+.fhint { font-size: 29rpx; top: 36rpx; }
+@media (max-height: 700px) {
+  .fring { width: 168rpx; height: 168rpx; margin: -84rpx 0 0 -84rpx; }
+  .fcount { font-size: 180rpx; }
+}
