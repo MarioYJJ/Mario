@@ -8,7 +8,7 @@ Page({
   data: {
     statusH: 44, wallpaper: '',
     title: '👆 点击轮盘', sub: '每人放一根手指 · 选中谁谁喝',
-    hint: HINT, hintSub: '', count: 0, rings: [], done: false
+    hint: HINT, hintSub: '', count: 0, rings: [], done: false, picking: false
   },
   pts: {},          // identifier -> {x, y, color, win}
   timer: null,
@@ -56,7 +56,7 @@ Page({
           this.timer = null;
           const ids = Object.keys(this.pts);
           if (ids.length < 2) { this.setData({ count: 0 }); this.maybeStart(); return; }
-          this.setData({ count: 0, hint: '选谁呢…选谁呢…', hintSub: '' });
+          this.setData({ count: 0, picking: true, hint: '选谁呢…选谁呢…', hintSub: '' });
           this.done = true;
           const hops = 8 + Math.floor(Math.random() * 3);
           let h = 0, delay = 60;
@@ -68,6 +68,7 @@ Page({
               const winId = cur[Math.floor(Math.random() * cur.length)];
               this.pts[winId].win = true;
               this.setData({
+                picking: false,
                 hint: '🎯 选中的就是你，喝酒！',
                 hintSub: '全部松手自动重开'
               });
