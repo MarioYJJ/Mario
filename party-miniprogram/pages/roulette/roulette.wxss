@@ -49,3 +49,6 @@
   .fcount { font-size: 180rpx; }
 }
 .fring.hop { transform: scale(1.28); opacity: 1; }
+.fring.hop { box-shadow: 0 0 70rpx rgba(255,255,255,.95), 0 0 130rpx rgba(236,72,153,.8); }
+.fring.win { box-shadow: 0 0 90rpx rgba(255,255,255,1), 0 0 170rpx rgba(236,72,153,.95); }
+

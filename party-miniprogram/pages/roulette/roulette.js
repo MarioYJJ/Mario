@@ -58,8 +58,8 @@ Page({
           if (ids.length < 2) { this.setData({ count: 0 }); this.maybeStart(); return; }
           this.setData({ count: 0, hint: '选谁呢…选谁呢…', hintSub: '' });
           this.done = true;
-          const hops = 10 + Math.floor(Math.random() * 6);
-          let h = 0, delay = 90;
+          const hops = 8 + Math.floor(Math.random() * 3);
+          let h = 0, delay = 60;
           const hop = () => {
             const cur = Object.keys(this.pts);
             if (cur.length === 0) return;
@@ -80,7 +80,7 @@ Page({
             this.draw();
             buzz('light');
             h++;
-            delay = Math.min(320, delay * 1.18);
+            delay = Math.min(280, delay * 1.35);
             this._hopTimer = setTimeout(hop, delay);
           };
           hop();
