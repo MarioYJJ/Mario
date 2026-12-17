@@ -283,3 +283,8 @@ view, text, button, input { box-sizing: border-box; }
 /* 玩家名字输入框改两列网格 */
 .namegrid { display: grid; grid-template-columns: 1fr 1fr; gap: 18rpx; }
 .nameinput { width: 100%; }
+
+/* 名字框两列：格子包裹 + 百分比宽度，兼容旧渲染 */
+.namegrid { display: flex; flex-wrap: wrap; justify-content: space-between; }
+.namecell { width: 48%; margin-bottom: 18rpx; }
+.nameinput { width: 100%; }

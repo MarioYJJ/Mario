@@ -12,9 +12,11 @@
     </view>
     <view class="mid">名字可以不填，默认玩家1、玩家2……<text>\n</text>座位顺序就按下面的顺序排</view>
     <view class="namegrid">
-      <input wx:for="{{inputs}}" wx:key="index" class="nameinput" maxlength="8"
-             placeholder="玩家{{index + 1}}" placeholder-class="name-ph"
-             value="{{item}}" data-i="{{index}}" bindinput="onName" />
+      <view wx:for="{{inputs}}" wx:key="index" class="namecell">
+        <input class="nameinput" maxlength="8"
+               placeholder="玩家{{index + 1}}" placeholder-class="name-ph"
+               value="{{item}}" data-i="{{index}}" bindinput="onName" />
+      </view>
     </view>
     <button class="glowbtn" bindtap="start">开始游戏 🍻</button>
   </view>
