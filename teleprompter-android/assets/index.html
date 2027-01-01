@@ -496,27 +496,27 @@
   .row .name{min-width:62px;flex:none}
   #fontMinus{order:3} #fontPlus{order:4}
   .row .val{order:5}
-  /* v2.1.1: a quiet studio interface; restrained silver/teal glass.
+  /* v2.1.2: a quiet studio interface; restrained silver/teal glass.
      Keep the rotated-stage paint workaround independent of editor styling. */
   html[data-ui-theme="light"],:root{
-    --label:#182322;--label2:#536462;--label3:#738481;
-    --blue:#236d62;--cyan:#438e7e;--green:#237d62;--red:#b33d43;
-    --sep:#233d3620;--track:#526b6326;
-    --glass:#ffffffa6;--glass-strong:#f6faf8e8;--glass-border:#ffffffcf;
-    --glass-shadow:0 8px 24px #23413a12,inset 0 1px 0 #ffffffe0;
-    --seg-on:#fff;--fill:#718e8011;
-    --mesh:radial-gradient(85% 60% at 94% 0%,#bed9d491,transparent 72%),radial-gradient(80% 55% at 0% 100%,#d4dedb,transparent 72%),linear-gradient(152deg,#f2f4f1,#e1eae7);
+    --label:#111;--label2:#555;--label3:#888;
+    --blue:#111;--cyan:#444;--green:#111;--red:#b33d43;
+    --sep:#00000020;--track:#00000026;
+    --glass:#ffffffa6;--glass-strong:#f7f7f7e8;--glass-border:#ffffffcf;
+    --glass-shadow:0 8px 24px #00000012,inset 0 1px 0 #ffffffe0;
+    --seg-on:#fff;--fill:#00000011;
+    --mesh:linear-gradient(152deg,#fafafa,#e8e8e8);
     --primary-ink:#fff;
   }
   html[data-ui-theme="dark"]{
-    --label:#f0f5f2;--label2:#bdcbc6;--label3:#9aaea6;
-    --blue:#a9dec9;--cyan:#72b5a0;--green:#8ed5b6;--red:#ffa7a6;
-    --sep:#d5eee51b;--track:#b3d9ca28;
-    --glass:#26332ee0;--glass-strong:#202e2bea;--glass-border:#d5f2e42b;
-    --glass-shadow:0 10px 26px #0004,inset 0 1px 0 #d6f1e618;
-    --seg-on:#d4eee021;--fill:#b0d5c711;
-    --mesh:radial-gradient(85% 65% at 90% 0%,#304d44a6,transparent 66%),radial-gradient(75% 70% at 0% 100%,#203b35,transparent 75%),linear-gradient(155deg,#111b19,#182420);
-    --primary-ink:#152c24;
+    --label:#fff;--label2:#ccc;--label3:#999;
+    --blue:#fff;--cyan:#ddd;--green:#fff;--red:#ffa7a6;
+    --sep:#ffffff1b;--track:#ffffff28;
+    --glass:#1a1a1ae0;--glass-strong:#111111ea;--glass-border:#ffffff2b;
+    --glass-shadow:0 10px 26px #0004,inset 0 1px 0 #ffffff18;
+    --seg-on:#ffffff21;--fill:#ffffff11;
+    --mesh:linear-gradient(155deg,#000,#0a0a0a);
+    --primary-ink:#000;
   }
   body{font-family:system-ui,-apple-system,"HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
   .wrap{height:100%;height:100dvh;max-width:760px;min-height:0;padding:calc(18px + env(safe-area-inset-top,0px)) 18px calc(94px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));gap:0}
@@ -587,17 +587,17 @@
   .stage:not(.rotated) .glass{backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px)}
   .stage.rotated .glass{backdrop-filter:none;-webkit-backdrop-filter:none}
   .stage.theme-light .glass,.stage.theme-cream .glass{background:#f6faf4ee;color:#182322;border-color:#c4d6ca}
-  .stage .play-btn{background:linear-gradient(135deg,#a9deca,#76b9a2);color:#152c24;box-shadow:0 5px 18px #0004}
-  .stage .progress-fill{background:#a9deca}
-  .stage.theme-light .progress-fill,.stage.theme-cream .progress-fill{background:#347866}
+  .stage .play-btn{background:linear-gradient(135deg,#fff,#ddd);color:#152c24;box-shadow:0 5px 18px #0004}
+  .stage .progress-fill{background:#fff}
+  .stage.theme-light .progress-fill,.stage.theme-cream .progress-fill{background:#111}
   .stage .top-bar{border-radius:18px}
   .stage .bottom-bar{border-radius:23px}
   .stage .cbtn{transition:background .2s,transform .2s}
   .stage .cbtn:active{transform:scale(.94)}
   .stage .toast{max-width:90%;white-space:normal;text-align:center}
-  .stage .readline::before{border-left-color:#a9deca}.stage .readline::after{border-right-color:#a9deca}
-  .stage.theme-light .readline::before,.stage.theme-cream .readline::before{border-left-color:#347866}
-  .stage.theme-light .readline::after,.stage.theme-cream .readline::after{border-right-color:#347866}
+  .stage .readline::before{border-left-color:#fff}.stage .readline::after{border-right-color:#fff}
+  .stage.theme-light .readline::before,.stage.theme-cream .readline::before{border-left-color:#111}
+  .stage.theme-light .readline::after,.stage.theme-cream .readline::after{border-right-color:#111}
   .stage .top-bar{flex-wrap:wrap;justify-content:center}
   @media(max-width:390px){
     .wrap{padding-left:12px;padding-right:12px}
@@ -1499,7 +1499,7 @@
   renderPlayBtn();
 })();
 </script>
-<div id="appVersion" style="text-align:center;padding:18px 0 28px;font-size:13px;color:rgba(120,130,150,.85);letter-spacing:.5px">提词器 v2.1.1</div>
+<div id="appVersion" style="text-align:center;padding:18px 0 28px;font-size:13px;color:rgba(120,130,150,.85);letter-spacing:.5px">提词器 v2.1.2</div>
 <script>
 (function(){
   var editorCard=document.getElementById('editorCard');
