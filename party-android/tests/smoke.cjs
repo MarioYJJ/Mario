@@ -1,0 +1,46 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const html = fs.readFileSync(path.join(__dirname, '../assets/index.html'), 'utf8');
+assert.equal(html, fs.readFileSync(path.join(__dirname, '../assets/party.html'), 'utf8'));
+const script = html.split('<script>')[1].split('</script>')[0];
+const element = () => ({
+  style: {}, dataset: {}, classList: { add(){}, remove(){}, toggle(){}, contains(){return false} },
+  querySelectorAll(){return []}, addEventListener(){}, offsetWidth:100, offsetLeft:6,
+});
+const elements = new Map(), pending = new Map();
+let nextId = 0;
+const timer = (fn, ms) => {const id = ++nextId; pending.set(id, {fn, ms}); return id};
+const cancel = id => pending.delete(id);
+const doc = {body:element(), getElementById(id){if(!elements.has(id))elements.set(id,element());return elements.get(id)},
+  querySelector(){return element()}, querySelectorAll(){return []}, addEventListener(){}};
+const ctx = vm.createContext({
+  document:doc, window:{scrollTo(){}}, localStorage:{getItem(k){return k==='party_settings'?'broken-json':null},setItem(){}},
+  navigator:{}, requestAnimationFrame(){}, setTimeout:timer, setInterval:timer, clearTimeout:cancel, clearInterval:cancel,
+});
+const run = code => vm.runInContext(code, ctx);
+run(script);
+assert.equal(run('settings.vibrate'), true);
+assert.equal(run('GAMES.length'), 5);
+run('openGame("dice"); DiceGame.shake()');
+assert.equal(run('gameTimers.size'), 1);
+run('exitGame()');
+assert.equal(pending.size, 0);
+assert.equal(doc.onmouseup, null);
+run('openGame("dice"); DiceGame.shake()');
+const task = [...pending.entries()][0];
+pending.delete(task[0]); task[1].fn();
+assert.equal(run('G.state'), 'covered');
+assert.equal(run('G.dice.length'), 5);
+run('exitGame(); openGame("d789"); G={turn:0}; D789Game.roll()');
+assert.equal(run('gameTimers.size'), 2);
+run('exitGame()');
+assert.equal(pending.size, 0);
+run('openGame("balloon"); BalloonGame.start(45,10)');
+assert.equal(run('G.cells.filter(c=>c.bomb).length'), 10);
+run('gameTimeout(function(){throw Error("old game callback")},780); BalloonGame.start(45,3)');
+assert.equal(pending.size, 0);
+assert.equal(run('G.cells.filter(c=>c.bomb).length'), 3);
+run('exitGame()');
+console.log('PASS: settings fallback, dice completion, exit cancellation, 789 exit cancellation, balloon restart, HTML parity');
