@@ -12,6 +12,6 @@
 
 适量饮酒，快乐至上。
 
-### Android 安装包
+### 酒桌游戏 · Android
 
-**[下载 v1.3.1 多机型兼容版 APK](https://party-night-ios.safedahlia11.chatgpt.site/download.html)** — 使用手机浏览器打开下载页，兼容版可与 v1.3.0 共存安装。
+**[下载酒桌游戏 APK](https://party-night-ios.safedahlia11.chatgpt.site/download.html)** — 使用手机浏览器打开下载页，当前版本 v1.3.2。
