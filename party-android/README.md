@@ -1,22 +1,22 @@
-# 酒桌派对 Android v1.2.1
+# 酒桌游戏 · Android v1.3.2
 
-[下载最新 APK](https://raw.githubusercontent.com/MarioYJJ/Mario/main/party-android/PartyGame.apk)
+完整 Android 源码，包含 5 款游戏、素描线稿、三张壁纸及默认极光背景、玻璃卡片界面、动画、音效与设置。
 
-原有网页版、高级 PWA 与小程序目录保持不变。此目录仅存放 Android 版本。
-
-当前 APK 使用本次生成的调试签名，已通过 Android SDK 编译、APK v2/v3 签名与完整性检查；尚未真机测试。已安装原签名旧版的用户请使用原签名密钥重新编译，以免签名冲突。请不要卸载原版来解决签名冲突，以免丢失数据。
-
-## 本地测试与编译
-
-环境：JDK 17、Android SDK Platform 34、Build Tools 34.0.0、Node.js 18+、zip。
-
+## 构建
+需要 JDK 17、Android SDK Platform 34、Android Build Tools 34.0.0、zip、Bash。
 ```bash
-cd party-android
-node tests/smoke.cjs
-export ANDROID_SDK_ROOT="$HOME/Android/Sdk"
+export ANDROID_SDK_ROOT=/path/to/android-sdk
 bash build5.sh
 ```
+生成 PartyGame.apk。可通过 KEYSTORE、KEY_ALIAS、KS_PASS、KEY_PASS 环境变量指定已有签名。请勿把签名私钥或密码提交到公开仓库。
 
-生成 `PartyGame.apk`。若需要覆盖安装旧版，请在本地设置 KEYSTORE、KEY_ALIAS、KS_PASS、KEY_PASS 使用原签名密钥。不得提交签名密钥或密码。
+应用显示名：酒桌游戏；版本：1.3.2；versionCode：5；applicationId：com.mario.party.compat（为了保留现有安装的升级路径）。覆盖安装必须与已安装 APK 的 applicationId 和签名一致。如需覆盖 Muse 原签名的其他包，请使用原始包名及原签名，并递增 versionCode。
 
-更新规则：每次修改 Android 源码后，运行回归测试、编译、校验签名，确认版本号与签名正确后，更新同一路径的 APK。手机可使用上方固定下载链接。
+## 验证
+```bash
+node tests/smoke.cjs
+```
+Android 原生入口位于 src/com/mario/party/MainActivity.java，网页入口为 assets/index.html（party.html 为相同副本），样式及脚本为 assets/design.css、assets/design.js。壁纸、线稿、音效、图标均随源码提供，无需联网加载。
+默认线稿透明度 75%，画面大小 105%，壁纸压暗 60%。
+
+不包含 SDK/JDK、构建缓存、签名私钥或旧 APK。

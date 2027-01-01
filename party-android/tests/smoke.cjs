@@ -7,7 +7,7 @@ assert.equal(html, fs.readFileSync(path.join(__dirname, '../assets/party.html'),
 const script = html.split('<script>')[1].split('</script>')[0];
 const element = () => ({
   style: {}, dataset: {}, classList: { add(){}, remove(){}, toggle(){}, contains(){return false} },
-  querySelectorAll(){return []}, addEventListener(){}, offsetWidth:100, offsetLeft:6,
+  querySelector(){return null}, querySelectorAll(){return []}, addEventListener(){}, offsetWidth:100, offsetLeft:6,
 });
 const elements = new Map(), pending = new Map();
 let nextId = 0;
@@ -16,7 +16,7 @@ const cancel = id => pending.delete(id);
 const doc = {body:element(), getElementById(id){if(!elements.has(id))elements.set(id,element());return elements.get(id)},
   querySelector(){return element()}, querySelectorAll(){return []}, addEventListener(){}};
 const ctx = vm.createContext({
-  document:doc, window:{scrollTo(){}}, localStorage:{getItem(k){return k==='party_settings'?'broken-json':null},setItem(){}},
+  document:doc, window:{scrollTo(){},addEventListener(){}}, localStorage:{getItem(k){return k==='party_settings'?'broken-json':null},setItem(){}},
   navigator:{}, requestAnimationFrame(){}, setTimeout:timer, setInterval:timer, clearTimeout:cancel, clearInterval:cancel,
 });
 const run = code => vm.runInContext(code, ctx);

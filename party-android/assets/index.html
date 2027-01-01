@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>酒桌派对</title><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="酒桌派对">
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>酒桌游戏</title><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="酒桌游戏">
 <style>
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
@@ -176,16 +176,6 @@ body.ingame .wrap{visibility:hidden}
 .balloon:active{transform:scale(.9)}
 .balloon.popped{opacity:0;pointer-events:none}
 .balloon.bombhit{pointer-events:none;animation:bombshake .4s ease-in-out}
-.fireball{position:relative;width:110%;aspect-ratio:1;animation:fireout .8s ease-out forwards}
-.fireball i{position:absolute;bottom:6%;left:50%;width:52%;height:88%;margin-left:-26%;background:linear-gradient(0deg,#dc2626 0%,#f97316 45%,#fbbf24 78%,rgba(253,224,71,0) 100%);border-radius:50% 50% 50% 50%/62% 62% 38% 38%;transform-origin:50% 100%;filter:blur(2px);animation:flick .34s ease-in-out infinite alternate}
-.fireball i:nth-child(1){transform:rotate(-26deg) scale(.72)}
-.fireball i:nth-child(2){transform:rotate(-12deg) scale(.92);animation-delay:.07s}
-.fireball i:nth-child(3){transform:rotate(0deg) scale(1.05);animation-delay:.13s}
-.fireball i:nth-child(4){transform:rotate(13deg) scale(.9);animation-delay:.05s}
-.fireball i:nth-child(5){transform:rotate(27deg) scale(.7);animation-delay:.16s}
-.fireball b{position:absolute;bottom:4%;left:50%;width:56%;height:52%;margin-left:-28%;background:radial-gradient(circle at 50% 78%,#fffbe6 0%,#fde68a 38%,rgba(251,191,36,0) 78%);border-radius:50%;filter:blur(3px)}
-@keyframes flick{from{scale:1 .92}to{scale:1.06 1.1}}
-@keyframes fireout{0%{transform:scale(.35);opacity:1}30%{transform:scale(1.5);opacity:1}72%{transform:scale(1.42) translateY(-8px);opacity:.95}100%{transform:scale(1.3) translateY(-20px);opacity:0}}36%{transform:scale(1.55);opacity:1;border-radius:58% 42% 55% 45%/52% 58% 42% 48%}64%{transform:scale(1.42) translateY(-6px);opacity:.9;border-radius:45% 55% 48% 52%/58% 44% 56% 42%}100%{transform:scale(1.2) translateY(-16px);opacity:0}}100%{transform:scale(2.6);opacity:0}}34%{transform:scale(1.65);opacity:1}62%{transform:scale(1.45);opacity:.92}100%{transform:scale(1.15) translateY(-8px);opacity:0}}
 .skullpop{animation:skullin .45s cubic-bezier(.34,1.56,.64,1)}
 @keyframes skullin{from{transform:scale(.3) rotate(-14deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
 @keyframes bombshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px) rotate(-3deg)}75%{transform:translateX(4px) rotate(3deg)}}
@@ -296,29 +286,45 @@ h1{font-size:clamp(30px,9.5vw,40px)}
   .grid{grid-template-columns:repeat(3,1fr)}
   .wrap,.gwrap{max-width:760px}
 }
-</style></head><body>
+</style><link rel="stylesheet" href="design.css"></head><body>
 <div class="aurora"></div>
 <div class="wrap">
   <div class="eyebrow">Party Night</div>
-  <h1>酒桌派对</h1>
+  <h1>酒桌游戏</h1>
   <p class="sub">一桌人，一个手机，今晚不冷场。</p>
   <div class="view on" id="view-home">
+    <details class="preview-tools glass" id="cardControls">
+      <summary aria-label="调整卡片绘画" title="调整卡片绘画"><span class="preview-gear" aria-hidden="true">⚙</span></summary>
+      <div class="control-body">
+        <label for="artOpacity">线稿透明度 <output id="opacityVal"></output></label>
+        <input id="artOpacity" type="range" min="0" max="75" step="1">
+        <label for="artSize">画面大小 <output id="sizeVal"></output></label>
+        <input id="artSize" type="range" min="65" max="145" step="5">
+        <label for="wallDim">壁纸压暗 <output id="dimVal"></output></label>
+        <input id="wallDim" type="range" min="0" max="80" step="5">
+        <label class="toggle-line"><span>保留原游戏图标</span><input id="showIcons" type="checkbox"></label>
+        <div class="preview-actions"><button type="button" id="resetDesign" class="chip">恢复默认调整</button></div>
+      </div>
+    </details>
     <div class="chips" id="chips"></div>
     <div class="grid" id="grid"></div>
     <footer>新游戏做一款上一款<br>适量饮酒，快乐至上</footer>
   </div>
   <div class="view" id="view-settings">
-    <div style="height:22px"></div>
+    <section class="wall-section glass" aria-labelledby="wallTitle">
+      <div class="wall-heading"><h2 id="wallTitle">壁纸</h2><span id="selectedWall"></span></div>
+      <p class="wall-intro">点击即可应用到整个游戏界面</p>
+      <div class="wall-grid" id="wallGrid"></div>
+    </section>
     <div class="setrow glass"><div><div class="t">震动</div><div class="d">抽中、爆炸等关键时刻震一下</div></div><button class="sw" data-set="vibrate" aria-label="震动"></button></div>
-    <div class="setrow glass"><div><div class="t">壁纸</div><div class="d">从相册选一张图片做背景</div></div><button class="chip" id="pickBg">选取图片</button></div>
-    <div class="setrow glass"><div><div class="t">恢复极光背景</div><div class="d">回到默认的绿色极光</div></div><button class="chip" id="resetBg">恢复</button></div>
+    <div class="setrow glass"><div><div class="t">自定义壁纸</div><div class="d">从相册选一张图片做背景</div></div><button class="chip" id="pickBg">选取图片</button></div>
     <input type="file" id="bgFile" accept="image/*" style="display:none">
-    <footer>酒桌派对 v1.2.1<br>设置会自动保存</footer>
+    <footer>酒桌游戏 · v1.3.2</footer>
   </div>
 </div>
 <nav class="nav glass" id="mainNav"><div class="navpill" id="navPill"></div>
-  <button class="on" data-view="home">🍻 游戏</button>
-  <button data-view="settings">⚙️ 设置</button>
+  <button class="on" data-view="home">游戏</button>
+  <button data-view="settings">设置</button>
 </nav>
 <div id="gameView"><div class="gwrap" id="gwrap"></div></div>
 <div class="mask" id="mask"></div>
@@ -347,7 +353,19 @@ var GAMES=[
 ];
 var CATS=['全部','骰子','扑克','互动'];
 function orbStyle(g){return 'background:linear-gradient(150deg,'+g.c[0]+','+g.c[1]+');box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -6px 12px rgba(0,0,0,.25),0 10px 26px '+g.c[0]+'66'}
-function renderChips(active){document.getElementById('chips').innerHTML=CATS.map(function(c){return '<button class="chip'+(c===active?' on':'')+'" data-cat="'+c+'">'+c+'</button>'}).join('')}
+function positionCategoryPill(){
+  var bar=document.getElementById('chips'),selected=bar.querySelector('.chip.on'),pill=bar.querySelector('.category-pill');
+  if(!selected||!pill||!selected.offsetWidth)return;
+  pill.style.width=selected.offsetWidth+'px';
+  pill.style.transform='translateX('+selected.offsetLeft+'px)';
+}
+function renderChips(active){
+  var bar=document.getElementById('chips');
+  if(!bar.querySelector('.category-pill'))bar.innerHTML='<span class="category-pill" aria-hidden="true"></span>'+CATS.map(function(c){return '<button class="chip" data-cat="'+c+'">'+c+'</button>'}).join('');
+  bar.querySelectorAll('.chip').forEach(function(b){var on=b.dataset.cat===active;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
+  requestAnimationFrame(positionCategoryPill);
+}
+window.addEventListener('resize',function(){positionCategoryPill();moveNavPill()});
 function renderGrid(cat){
   var list=GAMES.filter(function(g){return cat==='全部'||g.cat===cat});
   document.getElementById('grid').innerHTML=list.map(function(g){
@@ -380,7 +398,7 @@ document.getElementById('mainNav').onclick=function(e){
   moveNavPill();
   document.getElementById('view-home').classList.toggle('on',v==='home');
   document.getElementById('view-settings').classList.toggle('on',v==='settings');
-  window.scrollTo(0,0);buzz(10);
+  window.scrollTo(0,0);requestAnimationFrame(positionCategoryPill);buzz(10);
 };
 document.querySelectorAll('.sw').forEach(function(sw){
   var k=sw.dataset.set;sw.classList.toggle('on',k==='sound'?settings[k]!==false:!!settings[k]);
@@ -466,8 +484,8 @@ var DiceGame={
     var hint=G.state==='ready'?'点「摇骰子」摇好后，按住骰盅掀开看':open?'看好了，松手骰盅自动扣上':'按住骰盅掀开看，松手自动扣上';
     setGame(ghead('🎲 大话骰','你的骰盅 · 喊点开牌口头来')+
     '<div class="cupstage'+(open?' open':'')+'" id="cupStage">'+
-    '<div class="cupdice">'+diceRowHTML(G.dice)+'</div>'+
-    '<div class="dicecup'+(open?' open':'')+'" id="cup"><div class="cupskin"></div><div class="cupshade"></div><div class="cuplid"></div></div></div>'+
+    '<div class="tray" aria-hidden="true"></div><div class="cupdice">'+diceRowHTML(G.dice)+'</div>'+
+    '<div class="dicecup'+(open?' open':'')+'" id="cup"><div class="cupbase"></div><div class="cupskin"></div><div class="cupshade"></div><div class="cuplid"></div></div></div>'+
     summary+
     '<div class="cuphint" id="cupHint">'+hint+'</div><div style="height:12px"></div>'+
     '<button class="glowbtn" data-act="shake">🎲 摇骰子</button>');
@@ -609,7 +627,12 @@ var LadyGame={
 };
 
 /* ===== 气球炸弹 ===== */
-var CUTE_SKULL='<svg viewBox="0 0 48 48" style="width:72%;height:72%" fill="none" stroke="#f1f5f9" stroke-width="2.2" stroke-linecap="round"><path d="M24 5a16 14.5 0 0 1 16 14.5c0 5.8-2.8 9.6-6.6 11.6V37a3.6 3.6 0 0 1-3.6 3.6H18.2A3.6 3.6 0 0 1 14.6 37v-5.9C10.8 29.1 8 25.3 8 19.5A16 14.5 0 0 1 24 5z"/><circle cx="17.5" cy="21" r="3.6"/><circle cx="30.5" cy="21" r="3.6"/><path d="M24 25.5l-1.8 3.2h3.6z"/><path d="M19.5 36v4.2M24 36v4.2M28.5 36v4.2"/></svg>';
+var BOMB_SKULL='<div class="skull-medallion" role="img" aria-label="炸弹标记"><div class="skull-face"><i class="eye left"></i><i class="eye right"></i><i class="nose"></i><i class="teeth"></i></div></div>';
+function blastHTML(){
+  var particles='';
+  for(var i=0;i<12;i++)particles+='<i class="ember" style="--a:'+(i*30+8)+'deg;--distance:'+(36+(i%3)*12)+'px;--delay:'+(i%4*12)+'ms"></i>';
+  return '<div class="blast" aria-hidden="true"><div class="blast-halo"></div><div class="blast-ring"></div><div class="blast-cloud"></div><div class="blast-core"></div>'+particles+'</div>';
+}
 var BalloonGame={
   setup:function(){
     var bombs=10;
@@ -635,7 +658,7 @@ var BalloonGame={
   render:function(){
     var cols=5,rows=9,fs=54;
     var grid=G.cells.map(function(c,i){
-      if(c.done&&c.bomb)return c.boom?'<div class="balloon"><div class="fireball"><i></i><i></i><i></i><i></i><i></i><b></b></div></div>':'<div class="balloon skullpop">'+CUTE_SKULL+'</div>';
+      if(c.done&&c.bomb)return '<div class="balloon spent">'+BOMB_SKULL+'</div>';
       if(c.done)return '<div class="balloon popped"></div>';
       return '<div class="balloon" data-cell="'+i+'"><div class="bln"></div></div>';
     }).join('');
@@ -649,11 +672,20 @@ var BalloonGame={
         var i=+el.dataset.cell,c=G.cells[i];if(c.done||G.found>=G.bombs)return;c.done=true;
         if(c.bomb){
           G.found++;c.boom=true;sndBoom();buzz([80,50,120]);
-          toast(G.found>=G.bombs?'💥 最后一个炸弹！点的人喝酒':'💥 炸弹！点的人喝酒！');BalloonGame.render();
-          gameTimeout(function(){c.boom=false;BalloonGame.render()},780);
+          toast(G.found>=G.bombs?'💥 最后一个炸弹！点的人喝酒':'💥 炸弹！点的人喝酒！');
+          el.removeAttribute('data-cell');el.classList.add('blasting');el.innerHTML=blastHTML();
+          document.querySelector('.ghead .gsub').textContent='💣 还剩 '+(G.bombs-G.found)+' 个炸弹';
+          gameTimeout(function(){
+            c.boom=false;el.classList.remove('blasting');el.classList.add('spent','skullpop');el.innerHTML=BOMB_SKULL;
+            if(G.found>=G.bombs&&!G.cells.some(function(cell){return cell.boom})&&!document.querySelector('[data-act="again"]')){
+              var again=document.createElement('button');again.className='glowbtn';again.dataset.act='again';again.textContent='炸弹全引爆了，再来一局';
+              again.onclick=function(){BalloonGame.start(G.total,G.bombs)};
+              document.getElementById('gwrap').appendChild(again);
+            }
+          },950);
         }else{
           G.popped++;sndPop();buzz(12);
-          BalloonGame.render();
+          el.removeAttribute('data-cell');el.classList.add('popped');
         }
       };
     });
@@ -1093,7 +1125,6 @@ function applyCustomBg(data){
 }
 applyCustomBg(localStorage.getItem('party_wallpaper'));
 document.getElementById('pickBg').onclick=function(){document.getElementById('bgFile').click()};
-document.getElementById('resetBg').onclick=function(){localStorage.removeItem('party_wallpaper');applyCustomBg(null);toast('已恢复极光背景')};
 document.getElementById('bgFile').onchange=function(e){
   var f=e.target.files&&e.target.files[0];if(!f)return;
   var rd=new FileReader();
@@ -1116,4 +1147,4 @@ document.getElementById('bgFile').onchange=function(e){
 };
 
 renderChips('全部');renderGrid('全部');requestAnimationFrame(moveNavPill);saveSettings();
-</script></body></html>
+</script><script src="design.js"></script></body></html>

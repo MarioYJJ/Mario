@@ -15,9 +15,7 @@ import android.webkit.WebViewClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebChromeClient;
 import android.webkit.ValueCallback;
-import android.content.Context;
 import android.content.Intent;
-import android.content.res.Configuration;
 import android.net.Uri;
 public class MainActivity extends Activity {
     private WebView web;
@@ -39,32 +37,25 @@ public class MainActivity extends Activity {
                                       : ActivityInfo.SCREEN_ORIENTATION_PORTRAIT));
         }
     }
-    /* Lock layout size: ignore system display-size / font-size settings. */
-    @Override protected void attachBaseContext(Context base) {
-        Configuration cfg = new Configuration(base.getResources().getConfiguration());
-        cfg.fontScale = 1f;
-        int w = Math.min(base.getResources().getDisplayMetrics().widthPixels,
-                         base.getResources().getDisplayMetrics().heightPixels);
-        if (w > 0) cfg.densityDpi = Math.round(w * 160f / 470f);
-        super.attachBaseContext(base.createConfigurationContext(cfg));
-    }
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
-        getWindow().setStatusBarColor(android.graphics.Color.TRANSPARENT);
-        getWindow().setNavigationBarColor(android.graphics.Color.TRANSPARENT);
+        getWindow().setStatusBarColor(0xff080b0d);
+        getWindow().setNavigationBarColor(0xff080b0d);
+        if (android.os.Build.VERSION.SDK_INT >= 30) getWindow().setDecorFitsSystemWindows(true);
+        if (android.os.Build.VERSION.SDK_INT >= 28) {
+            WindowManager.LayoutParams attrs = getWindow().getAttributes();
+            attrs.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_NEVER;
+            getWindow().setAttributes(attrs);
+        }
         web = new WebView(this);
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setTextZoom(100);
-        /* Force a 470 CSS-px layout width whatever the system display size. */
-        android.util.DisplayMetrics dm = getResources().getDisplayMetrics();
-        float cssW = Math.min(dm.widthPixels, dm.heightPixels) / dm.density;
-        web.setInitialScale(Math.round(cssW / 470f * 100f));
         s.setDomStorageEnabled(true);
         s.setMediaPlaybackRequiresUserGesture(false);
-        s.setLoadWithOverviewMode(true);
+        s.setLoadWithOverviewMode(false);
         s.setUseWideViewPort(true);
         web.addJavascriptInterface(new Bridge(), "Android");
         // The JavaScript bridge is only for this bundled, offline page.
@@ -89,7 +80,7 @@ public class MainActivity extends Activity {
             }
         });
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
-        web.setLayerType(View.LAYER_TYPE_HARDWARE, null);
+        web.setBackgroundColor(0xff080b0d);
         setContentView(web);
         hideBars();
         pool = new SoundPool.Builder().setMaxStreams(4)
@@ -107,9 +98,8 @@ public class MainActivity extends Activity {
         web.loadUrl(HOME);
     }
     private void hideBars() {
-        getWindow().getDecorView().setSystemUiVisibility(
-            View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-            | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_STABLE);
+        // Keep system bars outside the WebView's content area, including cutouts.
+        getWindow().getDecorView().setSystemUiVisibility(0);
     }
     @Override public void onWindowFocusChanged(boolean f) { super.onWindowFocusChanged(f); if (f) hideBars(); }
     @Override protected void onActivityResult(int req, int res, Intent data) {

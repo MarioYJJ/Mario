@@ -1,5 +1,6 @@
 build5/
-*.apk.idsig
-*.jks
+*.apk
+*.idsig
 *.keystore
-*.p12
+*.jks
+local.properties
