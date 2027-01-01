@@ -1,6 +1,6 @@
 # 提词器 Teleprompter
 
-当前版本 v2.1.0，包名 `com.mario.teleprompter`，versionCode 226。
+当前版本 v2.1.1，包名 `com.mario.teleprompter`，versionCode 227。
 
 ## 源码结构
 
@@ -26,3 +26,20 @@ GPT 改代码时不要删字体引用，也不要改包名。
 - versionCode 每次递增
 - APK 文件名：`Teleprompter-v<版本号>.APK`（大写 .APK）
 - 签名用 Mario 本地原 debug.keystore，才能覆盖安装
+
+
+## v2.1.1 更新
+
+- 银灰/深石墨与低饱和青绿色的精简玻璃界面，浅色、深色及跟随系统均可使用。
+- 首页保留单屏布局，设置面板独立滚动，存档增加顶部快捷入口。
+- 本机自动恢复未存档草稿；首页反馈提示可见；倒计时按真实秒数。
+- 优化连拍切换、录音异常释放与退出时的资源清理；保留横屏旋转兼容方案。
+- 原包名、字体引用、图标路径和签名保持不变。构建脚本自动按 manifest 版本命名 APK，并检查四个原始二进制资产和原签名。
+- Muse 打包前：把本目录最新文本源码合并到原 app6（保留 fonts 与 res），再执行 build6.sh；也可通过 TELE_PROJECT_DIR 指向补齐资产的仓库目录。
+
+## 回归检查
+```bash
+node tests/smoke.cjs
+bash -n build6.sh
+```
+自动测试覆盖 JS 语法、草稿恢复及保存、稿件整理、队列、提示与提词进入/退出；真实屏幕显示、录音、浮窗和原签名覆盖安装仍需在补齐资产后实机测试。

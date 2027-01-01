@@ -107,6 +107,7 @@ public class MainActivity extends Activity {
     }
     private File recFile() { return new File(getFilesDir(), "rehearsal.m4a"); }
     private void startRec() {
+        if (recorder != null) return;
         if (Build.VERSION.SDK_INT >= 23
                 && checkSelfPermission(Manifest.permission.RECORD_AUDIO)
                     != PackageManager.PERMISSION_GRANTED) {
@@ -126,18 +127,20 @@ public class MainActivity extends Activity {
             recorder.start();
             jsCall("window.__recState && window.__recState('recording')");
         } catch (Exception e) {
+            if (recorder != null) { try { recorder.release(); } catch (Exception ignored) {} recorder = null; }
             jsCall("window.__recState && window.__recState('error:none')");
         }
     }
     private void stopRec() {
-        if (recorder != null) {
-            try { recorder.stop(); } catch (Exception e) {}
-            recorder.release();
-            recorder = null;
-        }
-        jsCall("window.__recState && window.__recState('recorded')");
+        if (recorder == null) return;
+        boolean ok = true;
+        try { recorder.stop(); } catch (Exception e) { ok = false; }
+        finally { recorder.release(); recorder = null; }
+        if (!ok) recFile().delete();
+        jsCall("window.__recState && window.__recState('" + (ok ? "recorded" : "error:none") + "')");
     }
     private void playRec() {
+        if (recorder != null) return;
         if (!recFile().exists()) {
             jsCall("window.__recState && window.__recState('error:none')");
             return;
@@ -153,6 +156,7 @@ public class MainActivity extends Activity {
             player.start();
             jsCall("window.__recState && window.__recState('playing')");
         } catch (Exception e) {
+            stopPlayRec();
             jsCall("window.__recState && window.__recState('error:none')");
         }
     }
@@ -315,6 +319,10 @@ public class MainActivity extends Activity {
             try { wm.removeView(floatView); } catch (Exception ignored) {}
         }
         floatView = null;
+        floatText = null;
+        floatInner = null;
+        floatBg = null;
+        floatLp = null;
     }
     /* Lock layout size: ignore system display-size / font-size settings,
        always lay out as a 470dp-wide phone. */
@@ -342,7 +350,13 @@ public class MainActivity extends Activity {
         s.setTextZoom(100);
         s.setDomStorageEnabled(true);
         s.setMediaPlaybackRequiresUserGesture(false);
-        web.setWebViewClient(new WebViewClient());
+        s.setAllowFileAccessFromFileURLs(false);
+        s.setAllowUniversalAccessFromFileURLs(false);
+        web.setWebViewClient(new WebViewClient() {
+            @Override public boolean shouldOverrideUrlLoading(WebView view, android.webkit.WebResourceRequest request) {
+                return !request.isForMainFrame() || !"file:///android_asset/index.html".equals(request.getUrl().toString());
+            }
+        });
         web.setWebChromeClient(new WebChromeClient(){
             @Override public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback,
                     FileChooserParams params) {
@@ -386,6 +400,25 @@ public class MainActivity extends Activity {
             && (Build.VERSION.SDK_INT < 23 || Settings.canDrawOverlays(this))) {
             // wait for user to tap again to avoid surprise popups
         }
+    }
+    @Override protected void onDestroy() {
+        if (recorder != null) {
+            try { recorder.stop(); } catch (Exception ignored) {}
+            try { recorder.release(); } catch (Exception ignored) {}
+            recorder = null;
+        }
+        if (player != null) { try { player.release(); } catch (Exception ignored) {} player = null; }
+        removeFloat();
+        if (fileCallback != null) { fileCallback.onReceiveValue(null); fileCallback = null; }
+        if (web != null) {
+            web.removeJavascriptInterface("AndroidFloat");
+            web.removeJavascriptInterface("AndroidRec");
+            web.removeJavascriptInterface("AndroidTheme");
+            android.view.ViewParent parent = web.getParent();
+            if (parent instanceof android.view.ViewGroup) ((android.view.ViewGroup) parent).removeView(web);
+            web.destroy(); web = null;
+        }
+        super.onDestroy();
     }
     @Override protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);

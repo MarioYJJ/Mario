@@ -496,6 +496,136 @@
   .row .name{min-width:62px;flex:none}
   #fontMinus{order:3} #fontPlus{order:4}
   .row .val{order:5}
+  /* v2.1.1: a quiet studio interface; restrained silver/teal glass.
+     Keep the rotated-stage paint workaround independent of editor styling. */
+  html[data-ui-theme="light"],:root{
+    --label:#182322;--label2:#536462;--label3:#738481;
+    --blue:#236d62;--cyan:#438e7e;--green:#237d62;--red:#b33d43;
+    --sep:#233d3620;--track:#526b6326;
+    --glass:#ffffffa6;--glass-strong:#f6faf8e8;--glass-border:#ffffffcf;
+    --glass-shadow:0 8px 24px #23413a12,inset 0 1px 0 #ffffffe0;
+    --seg-on:#fff;--fill:#718e8011;
+    --mesh:radial-gradient(85% 60% at 94% 0%,#bed9d491,transparent 72%),radial-gradient(80% 55% at 0% 100%,#d4dedb,transparent 72%),linear-gradient(152deg,#f2f4f1,#e1eae7);
+    --primary-ink:#fff;
+  }
+  html[data-ui-theme="dark"]{
+    --label:#f0f5f2;--label2:#bdcbc6;--label3:#9aaea6;
+    --blue:#a9dec9;--cyan:#72b5a0;--green:#8ed5b6;--red:#ffa7a6;
+    --sep:#d5eee51b;--track:#b3d9ca28;
+    --glass:#26332ee0;--glass-strong:#202e2bea;--glass-border:#d5f2e42b;
+    --glass-shadow:0 10px 26px #0004,inset 0 1px 0 #d6f1e618;
+    --seg-on:#d4eee021;--fill:#b0d5c711;
+    --mesh:radial-gradient(85% 65% at 90% 0%,#304d44a6,transparent 66%),radial-gradient(75% 70% at 0% 100%,#203b35,transparent 75%),linear-gradient(155deg,#111b19,#182420);
+    --primary-ink:#152c24;
+  }
+  body{font-family:system-ui,-apple-system,"HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{height:100%;height:100dvh;max-width:760px;min-height:0;padding:calc(18px + env(safe-area-inset-top,0px)) 18px calc(94px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));gap:0}
+  .head{flex:none;align-items:center;padding:5px 1px 15px;gap:8px}
+  .head h1{font-size:clamp(29px,8vw,35px);font-weight:740;letter-spacing:-.045em;line-height:1.16}
+  .head-actions{gap:8px;align-items:center}
+  .icon-btn{width:44px;height:44px;border-radius:15px;color:var(--label);backdrop-filter:none;-webkit-backdrop-filter:none;transition:transform .2s,background .2s}
+  .head-archive{width:auto;padding:0 13px;gap:6px;font-size:13px;font-weight:650}
+  .head-archive svg{width:18px;height:18px}
+  .group{border-radius:23px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+  #editorCard{flex:0 0 clamp(150px,30dvh,310px);height:auto;min-height:0;transition:border-color .2s;display:flex;flex-direction:column}
+  #editorCard:focus-within{border-color:var(--blue)}
+  .draft-head{flex:none;display:flex;align-items:center;justify-content:space-between;padding:13px 16px 0;font-size:13px;color:var(--label2)}
+  .draft-head strong{font-size:15px;letter-spacing:.01em;color:var(--label);font-weight:700}
+  #draftStatus{font-size:11px;color:var(--label2);white-space:nowrap}
+  #editorCard textarea{padding:12px 16px;font-size:16px;line-height:1.65;flex:1;min-height:0;scrollbar-width:thin}
+  textarea::placeholder{color:var(--label3)}
+  .editor-foot{padding:8px 12px;gap:4px;flex:none;flex-wrap:wrap}
+  #stats{font-size:11.5px;white-space:nowrap;line-height:1.6}
+  .editor-foot .acts{gap:0;margin-left:auto}
+  .text-btn{font-size:13px;font-weight:650;min-height:38px;padding:7px 9px;border-radius:11px;transition:background .18s,transform .18s}
+  .text-btn:active{background:var(--track);transform:scale(.96)}
+  .opt-nav{flex:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:4px;margin:16px 0 7px;background:var(--fill);border:1px solid var(--sep);border-radius:17px}
+  .opt-btn{min-width:0;padding:11px 2px;font-size:clamp(11px,3.1vw,14px);white-space:nowrap;font-weight:650;border:1px solid transparent;border-radius:12px;background:none;box-shadow:none;color:var(--label2);backdrop-filter:none;-webkit-backdrop-filter:none;transition:background .2s,transform .2s,color .2s}
+  .opt-btn.on{color:var(--label);background:var(--seg-on);border-color:var(--glass-border);box-shadow:0 2px 8px #1b322413}
+  .opt-btn:active{transform:scale(.96)}
+  .opt-panel.open{flex:1;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain;padding:3px 1px 9px;scrollbar-width:thin}
+  .opt-panel .group-title{margin:5px 7px 8px;font-size:12px;font-weight:650;color:var(--label2)}
+  .opt-panel .row,.two-col .row{gap:8px;padding:9px 14px;min-height:48px}
+  .row .name{min-width:60px;font-size:14px;font-weight:580}
+  .row .val{min-width:39px;color:var(--label2);font-size:13px;font-weight:550}
+  .row .grow{min-width:10px}
+  .opt-panel .row .grow:empty{min-width:0}
+  .row + .row::before{left:14px;right:14px;background:var(--sep)}
+  .row.disabled{opacity:.48}
+  input[type=range]{height:36px}
+  input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:999px;background:linear-gradient(to right,var(--blue),var(--cyan) calc(10px + (100% - 20px)*var(--fill-n,.5)),var(--track) calc(10px + (100% - 20px)*var(--fill-n,.5)))}
+  input[type=range]::-webkit-slider-thumb{width:22px;height:22px;margin-top:-9px;background:#fafdfa;border:1px solid #b0c7bd;box-shadow:0 2px 6px #263f3b38}
+  .step-btn{width:32px;height:34px;border-radius:10px;color:var(--label);font-size:13px;background:var(--fill);box-shadow:none}
+  .seg{padding:3px;gap:2px;border-radius:13px;background:var(--fill);border:1px solid var(--sep);box-shadow:none}
+  .seg button{min-height:33px;padding:5px 8px;border-radius:10px;font-size:13px}
+  .seg button.on{color:var(--label);box-shadow:0 1px 5px #1b32241c;background:var(--seg-on)}
+  .switch{width:48px;height:29px}
+  .switch .track::after{width:23px;height:23px}
+  .switch input:checked + .track::after{transform:translateX(19px)}
+  .switch input:checked + .track{background:linear-gradient(120deg,#4b9581,#6aa992)}
+  #themeSwatches{gap:8px;grid-template-columns:repeat(4,minmax(0,1fr))}
+  #themeSwatches .swatch{height:42px;border-radius:11px}
+  .swatch.on{box-shadow:0 0 0 2px var(--blue)}
+  .theme-preview{border-radius:15px!important}
+  .action-bar{padding:7px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:min(724px,calc(100% - 36px));border-radius:24px;box-shadow:0 14px 34px #152c2422,inset 0 1px 0 var(--glass-border);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+  .action-inner{gap:6px}
+  .btn{min-height:53px;border-radius:17px;font-size:14px;font-weight:700;gap:5px;white-space:nowrap}
+  .btn svg{width:18px;height:18px;flex:none}
+  .btn-primary,.archive-actions .primary,.glass-modal .ok{background:linear-gradient(130deg,var(--blue),var(--cyan));color:var(--primary-ink);box-shadow:0 5px 15px #236d6229}
+  .btn-secondary{color:var(--label);background:var(--fill);box-shadow:none;border-color:var(--sep)}
+  .archive-page{background:var(--mesh);padding:calc(20px + env(safe-area-inset-top,0px)) 18px calc(20px + env(safe-area-inset-bottom,0px));color:var(--label)}
+  .archive-folders button.on{background:var(--blue);color:var(--primary-ink)}
+  .archive-item{border-radius:19px}
+  .glass-modal{background:var(--glass-strong);color:var(--label);border-color:var(--glass-border);box-shadow:0 20px 50px #142f3350}
+  .glass-modal input,.glass-modal .cancel{color:var(--label);background:var(--fill);border-color:var(--sep)}
+  .home-toast{position:fixed;bottom:calc(91px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));left:50%;transform:translate(-50%,7px);opacity:0;max-width:90%;white-space:normal;z-index:85;border-radius:16px;background:#1b332b;color:#fff;padding:11px 18px;text-align:center;font-size:13px;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:0 6px 24px #0003}
+  .home-toast.show{opacity:1;transform:translate(-50%,0)}
+  body.prompting .home-toast{display:none}
+  #appVersion{font-size:12px!important;padding:16px 0 6px!important;color:var(--label2)!important}
+  /* Prompt chrome uses no expensive filters in rotated mode. */
+  .stage .glass{background:#182521e6;border-color:#b6d9cc36;box-shadow:0 8px 24px #0004}
+  .stage:not(.rotated) .glass{backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px)}
+  .stage.rotated .glass{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .stage.theme-light .glass,.stage.theme-cream .glass{background:#f6faf4ee;color:#182322;border-color:#c4d6ca}
+  .stage .play-btn{background:linear-gradient(135deg,#a9deca,#76b9a2);color:#152c24;box-shadow:0 5px 18px #0004}
+  .stage .progress-fill{background:#a9deca}
+  .stage.theme-light .progress-fill,.stage.theme-cream .progress-fill{background:#347866}
+  .stage .top-bar{border-radius:18px}
+  .stage .bottom-bar{border-radius:23px}
+  .stage .cbtn{transition:background .2s,transform .2s}
+  .stage .cbtn:active{transform:scale(.94)}
+  .stage .toast{max-width:90%;white-space:normal;text-align:center}
+  .stage .readline::before{border-left-color:#a9deca}.stage .readline::after{border-right-color:#a9deca}
+  .stage.theme-light .readline::before,.stage.theme-cream .readline::before{border-left-color:#347866}
+  .stage.theme-light .readline::after,.stage.theme-cream .readline::after{border-right-color:#347866}
+  .stage .top-bar{flex-wrap:wrap;justify-content:center}
+  @media(max-width:390px){
+    .wrap{padding-left:12px;padding-right:12px}
+    .action-bar{width:calc(100% - 24px)}
+    .opt-panel .row,.two-col .row{padding:8px 10px;gap:5px}
+    .row .name{font-size:13px;min-width:48px}
+    .row .val{min-width:34px;font-size:12px}
+    #fontMinus,#fontPlus,#speedMinus,#speedPlus{width:28px;font-size:12px}
+    .seg button{font-size:12px;padding:5px 6px}
+    .head-archive{padding:0 10px}
+    .stage:not(.rotated) .cbtn{min-width:34px;width:34px;height:38px;padding:0 4px}
+    .stage:not(.rotated) .top-bar{gap:1px;padding:4px}
+  }
+  /* Wide rows such as recording / queue need to wrap instead of overflowing. */
+  .rec-row,.queue-row{flex-wrap:wrap}
+  .queue-row #queueStartBtn{background:var(--fill);border:1px solid var(--sep)}
+  .queue-row .grow,.rec-row .grow{min-width:0}
+  .queue-row .val,.rec-row .val{order:0}
+  @media(max-height:640px){
+    .wrap{padding-top:calc(6px + env(safe-area-inset-top,0px));padding-bottom:calc(80px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .head{padding:3px 1px 8px}.head h1{font-size:27px}
+    #editorCard{flex-basis:clamp(104px,25dvh,165px)}
+    .draft-head{padding-top:8px}.editor-foot{padding:4px 8px}
+    .opt-nav{margin-top:8px}.opt-btn{padding:8px 2px}
+    .btn{min-height:45px}.action-bar{bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  }
+  @media(prefers-reduced-motion:reduce){.home-toast,.opt-btn,.icon-btn,.text-btn,.stage .cbtn{transition:none}}
+
 </style>
 </head>
 <body>
@@ -503,9 +633,10 @@
 <div class="wrap" id="editorView">
   <div class="head">
     <div>
-      <h1 style="font-size:40px;font-weight:800;letter-spacing:2px">提词器</h1>
+      <h1>提词器</h1>
     </div>
     <div class="head-actions">
+      <button class="icon-btn head-archive" id="quickArchive" type="button" aria-label="打开稿件存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M8 13h8"/></svg>存档</button>
       <button class="icon-btn" id="importBtn" aria-label="导入文本文件" title="导入 .txt">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
       </button>
@@ -514,7 +645,8 @@
   </div>
 
   <div class="group" id="editorCard">
-    <textarea id="editor" placeholder="把要念的稿子粘贴到这里，段落之间空一行，念起来更顺。"></textarea>
+    <div class="draft-head"><strong>稿件</strong><span id="draftStatus" role="status">本地草稿</span></div>
+    <textarea id="editor" aria-label="稿件内容" placeholder="把要念的稿子粘贴到这里，段落之间空一行，念起来更顺。"></textarea>
     <div class="editor-foot">
       <span id="stats">0 字</span>
       <span class="acts">
@@ -601,14 +733,14 @@
       <span class="grow"><input type="range" id="floatAlphaRange" min="40" max="100" step="5" value="80" aria-label="悬浮窗透明度"></span>
       <span class="val" id="floatAlphaVal">80%</span>
     </div>
-    <div class="row">
+    <div class="row rec-row">
       <span class="name">排练录音</span>
       <span class="grow"></span>
       <span class="val" id="recTime">0:00</span>
       <button class="text-btn" id="recBtn">开始录音</button>
       <button class="text-btn" id="playRecBtn">回放</button>
     </div>
-    <div class="row">
+    <div class="row queue-row">
       <span class="name">多稿连拍</span>
       <span class="grow"></span>
       <span class="val" id="queueLabel">已排 0 篇</span>
@@ -629,7 +761,7 @@
       </span>
     </div>
   </div>
-  <p class="footnote">稿件只保存在当前页面，刷新或关闭后会清空，重要稿子请先在备忘录留一份。</p>
+  <p class="footnote">草稿仅存储在本机，重要稿件可另存到存档。</p>
 </div>
 
 <div class="action-bar" id="actionBar">
@@ -647,6 +779,7 @@
 </div>
 
 <!-- ================= prompt stage ================= -->
+<div class="home-toast" id="homeToast" role="status" aria-live="polite"></div>
 <div class="stage" id="stage">
   <div class="scroller" id="scroller">
     <div class="script" id="script"></div>
@@ -733,7 +866,7 @@
 
   try { localStorage.removeItem("tele_eye"); } catch(e){}
   try { state.floatAlpha = +localStorage.getItem("tele_float_alpha") || 80; } catch(e){}
-  try { state.queue = JSON.parse(localStorage.getItem("tele_queue") || "[]"); } catch(e){}
+  try { var q=JSON.parse(localStorage.getItem("tele_queue") || "[]"); if(Array.isArray(q)) state.queue=q.filter(function(x){return x&&typeof x.text==="string"&&typeof x.name==="string";}); } catch(e){}
 
   /* ---------- settings UI ---------- */
   function paintRange(r){
@@ -793,8 +926,8 @@
       stage.style.setProperty("--p-half", (stage.clientHeight / 2) + "px");
     $("orientLbl").textContent = state.landscape ? "竖屏" : "横屏";
     $("flipBtn").style.display = isRotated() ? "" : "none";
-    updateProgress();
     fitFlat();
+    updateProgress();
   }
   function isRotated(){
     return state.open && state.landscape && window.innerHeight > window.innerWidth;
@@ -851,9 +984,9 @@
     } else if (st === "stopped") {
       recState = "idle"; $("playRecBtn").textContent = "回放";
     } else if (st === "error:permission") {
-      recState = "idle"; toast("要允许麦克风权限才能录音");
+      recState = "idle"; clearInterval(recTimer); $("recBtn").textContent="开始录音"; $("playRecBtn").textContent="回放"; toast("要允许麦克风权限才能录音");
     } else if (st === "error:none") {
-      recState = "idle"; toast("还没有录音，先录一段");
+      recState = "idle"; clearInterval(recTimer); $("recBtn").textContent="开始录音"; $("playRecBtn").textContent="回放"; toast("录音或回放不可用，请重试");
     }
   };
   $("recBtn").addEventListener("click", function(){
@@ -863,6 +996,7 @@
   });
   $("playRecBtn").addEventListener("click", function(){
     if (!window.AndroidRec) { toast("排练录音请在 APK 里使用"); return; }
+    if (recState === "recording") { toast("请先停止录音"); return; }
     if (recState === "playing") AndroidRec.stopPlay();
     else AndroidRec.play();
   });
@@ -901,7 +1035,7 @@
   $("queueStartBtn").addEventListener("click", function(){
     if (!state.queue.length) { toast("先把稿子加入队列"); return; }
     loadQueueScript(0);
-    startPrompt(true);
+    startPrompt(true, true);
   });
   function loadQueueScript(idx){
     if (idx < 0 || idx >= state.queue.length) return false;
@@ -913,6 +1047,7 @@
   }
   $("nextBtn").addEventListener("click", function(){
     if (!loadQueueScript(state.queueIdx + 1)) return;
+    pause(); cancelCountdown();
     scriptEl.textContent = editor.value.trim();
     state.ended = false;
     setPos(0); applyStage(); renderPlayBtn(); showChrome();
@@ -942,6 +1077,8 @@
     return Math.floor(sec/60) + ":" + String(sec%60).padStart(2,"0");
   }
   function updateStats(){
+    try { localStorage.setItem("tele_draft", editor.value); $("draftStatus").textContent=editor.value ? "已保存到本机" : "本地草稿"; }
+    catch(e){ $("draftStatus").textContent="草稿未保存"; }
     var plain = editor.value.replace(/\[[^\]]{1,12}\]/g, "").replace(/\*/g, "");
     var chars = plain.replace(/\s/g,"").length;
     var sec = chars / 4; /* ~240 chars/min speaking pace */
@@ -976,6 +1113,7 @@
     var f = e.target.files[0]; if(!f) return;
     var reader = new FileReader();
     reader.onload = function(){ editor.value = String(reader.result || ""); updateStats(); };
+    reader.onerror = function(){ toast("读取失败，请重新选择文本文件"); };
     reader.readAsText(f);
     e.target.value = "";
   });
@@ -983,9 +1121,11 @@
   /* ---------- toast ---------- */
   var toastTimer = null;
   function toast(msg){
-    var t = $("toast"); t.textContent = msg; t.classList.add("show");
+    var t = state.open ? $("toast") : $("homeToast");
+    $("toast").classList.remove("show"); $("homeToast").classList.remove("show");
+    t.textContent = msg; t.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 1100);
+    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2000);
   }
 
   /* ---------- playback ---------- */
@@ -1086,7 +1226,7 @@
 
 
   /* ---------- enter / exit ---------- */
-  function startPrompt(landscape){
+  function startPrompt(landscape, fromQueue){
     if (!editor.value.trim()) {
       var card = $("editorCard");
       card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
@@ -1095,6 +1235,8 @@
       window.scrollTo({top:0, behavior:"smooth"});
       return;
     }
+    if(!fromQueue){ state.queueIdx=-1; renderQueueLabel(); }
+    editor.blur();
     scriptEl.textContent = editor.value.trim();
     savedScrollY = window.scrollY || 0;
     state.open = true;
@@ -1144,7 +1286,12 @@
     settleFinish = finish;
     settleTimer = setTimeout(finish, landscape ? 220 : 120);
   }
+  function cancelCountdown(){
+    clearInterval(countTimer); countTimer=null; state.counting=false;
+    $("countdown").classList.remove("show");
+  }
   function runCountdown(){
+    cancelCountdown();
     var cd = $("countdown");
     if (!state.open) return;
     if (state.mode === "flat") return;
@@ -1161,16 +1308,14 @@
         state.counting = false;
         if (state.open) play();
       } else cd.textContent = n;
-    }, 850);
+    }, 1000);
   }
   function exitPrompt(){
     state.enterToken++;
     clearTimeout(settleTimer);
     settleFinish = null;
     pause();
-    clearInterval(countTimer);
-    state.counting = false;
-    $("countdown").classList.remove("show");
+    cancelCountdown();
     state.open = false; state.landscape = false;
     document.body.style.overflow = "";
     applyStage();
@@ -1239,7 +1384,7 @@
   $("flipBtn").addEventListener("click", function(){ state.flip = !state.flip; applyStage(); showChrome(); });
   $("modeBtn").addEventListener("click", function(){
     state.mode = state.mode === "flat" ? "scroll" : "flat"; state.flatManual = null;
-    if (state.mode === "flat") pause();
+    if (state.mode === "flat") { cancelCountdown(); pause(); }
     syncSettings();
     setPos(0);
     renderPlayBtn(); showChrome();
@@ -1348,13 +1493,13 @@
     else if (e.key === "-") { setFont(state.font - 2); toast("字号 " + effFont()); }
   });
 
-  editor.value = "";
+  try { editor.value=localStorage.getItem("tele_draft") || ""; } catch(e){ editor.value=""; }
   updateStats();
   syncSettings();
   renderPlayBtn();
 })();
 </script>
-<div id="appVersion" style="text-align:center;padding:18px 0 28px;font-size:13px;color:rgba(120,130,150,.85);letter-spacing:.5px">提词器 v2.1.0</div>
+<div id="appVersion" style="text-align:center;padding:18px 0 28px;font-size:13px;color:rgba(120,130,150,.85);letter-spacing:.5px">提词器 v2.1.1</div>
 <script>
 (function(){
   var editorCard=document.getElementById('editorCard');
@@ -1380,10 +1525,10 @@
   names.forEach(function(name){
     var b=document.createElement('button'); b.className='opt-btn'; b.textContent=name;
     b.addEventListener('click',function(){
-      var open=panels[name].classList.contains('open');
+      
       names.forEach(function(n){panels[n].classList.remove('open')});
       [].forEach.call(nav.children,function(x){x.classList.remove('on')});
-      if(!open){panels[name].classList.add('open');b.classList.add('on');}
+      panels[name].classList.add('open');b.classList.add('on');
     });
     nav.appendChild(b);
   });
@@ -1512,6 +1657,7 @@
   };
   var sw=document.getElementById('themeSwatches');
   var preview=document.createElement('div');
+  preview.className='theme-preview';
   preview.style.cssText='margin:0 18px 18px;padding:22px;border-radius:18px;text-align:center;'
     +'font-size:26px;font-weight:700;line-height:1.5;border:1px solid var(--glass-border);transition:background .25s,color .25s';
   preview.innerHTML='预览文字<br><span style="font-size:14px;font-weight:500;opacity:.75"></span>';
@@ -1725,9 +1871,12 @@ window.__marioBack=function(){
     row.innerHTML='<button type="button" id="archOpen">存档</button>';
     g.appendChild(row);
     row.querySelector('#archOpen').addEventListener('click',function(){render();page.classList.add('open');});
+    document.getElementById('quickArchive').addEventListener('click',function(){render();page.classList.add('open');});
+    settingsPanel.appendChild(document.getElementById('appVersion'));
   }
   var prevBack=window.__marioBack;
   window.__marioBack=function(){
+    if(mask.classList.contains('open')){mCancel.click();return true;}
     if(page.classList.contains('open')){page.classList.remove('open');return true;}
     return prevBack?prevBack():false;
   };
