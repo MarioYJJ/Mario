@@ -286,7 +286,7 @@ h1{font-size:clamp(30px,9.5vw,40px)}
   .grid{grid-template-columns:repeat(3,1fr)}
   .wrap,.gwrap{max-width:760px}
 }
-</style><link rel="stylesheet" href="design.css"></head><body>
+</style><link rel="stylesheet" href="design.css"></head><body class="home-screen">
 <div class="aurora"></div>
 <div class="wrap">
   <div class="eyebrow">Party Night</div>
@@ -308,6 +308,7 @@ h1{font-size:clamp(30px,9.5vw,40px)}
     </details>
     <div class="chips" id="chips"></div>
     <div class="grid" id="grid"></div>
+    <div class="home-pager" id="homePager" hidden></div>
     <footer>新游戏做一款上一款<br>适量饮酒，快乐至上</footer>
   </div>
   <div class="view" id="view-settings">
@@ -319,7 +320,7 @@ h1{font-size:clamp(30px,9.5vw,40px)}
     <div class="setrow glass"><div><div class="t">震动</div><div class="d">抽中、爆炸等关键时刻震一下</div></div><button class="sw" data-set="vibrate" aria-label="震动"></button></div>
     <div class="setrow glass"><div><div class="t">自定义壁纸</div><div class="d">从相册选一张图片做背景</div></div><button class="chip" id="pickBg">选取图片</button></div>
     <input type="file" id="bgFile" accept="image/*" style="display:none">
-    <footer>酒桌游戏 · v1.3.2</footer>
+    <footer>酒桌游戏 · v1.3.3</footer>
   </div>
 </div>
 <nav class="nav glass" id="mainNav"><div class="navpill" id="navPill"></div>
@@ -366,9 +367,16 @@ function renderChips(active){
   requestAnimationFrame(positionCategoryPill);
 }
 window.addEventListener('resize',function(){positionCategoryPill();moveNavPill()});
-function renderGrid(cat){
+var homeCategory='全部',homePage=0,HOME_PAGE_SIZE=6;
+function renderGrid(cat,page){
+  if(cat!==homeCategory){homeCategory=cat;homePage=0}
   var list=GAMES.filter(function(g){return cat==='全部'||g.cat===cat});
-  document.getElementById('grid').innerHTML=list.map(function(g){
+  var pages=Math.max(1,Math.ceil(list.length/HOME_PAGE_SIZE));
+  homePage=Math.max(0,Math.min(pages-1,page===undefined?homePage:page));
+  var pager=document.getElementById('homePager');
+  pager.hidden=pages<=1;
+  pager.innerHTML=pages>1?'<button type="button" data-page="'+(homePage-1)+'" aria-label="上一页" '+(homePage===0?'disabled':'')+'>‹</button><span aria-live="polite">'+(homePage+1)+' / '+pages+'</span><button type="button" data-page="'+(homePage+1)+'" aria-label="下一页" '+(homePage===pages-1?'disabled':'')+'>›</button>':'';
+  document.getElementById('grid').innerHTML=list.slice(homePage*HOME_PAGE_SIZE,(homePage+1)*HOME_PAGE_SIZE).map(function(g){
     return '<button class="card glass" data-id="'+g.id+'"><div class="orb" style="'+orbStyle(g)+'">'+g.icon+'</div><div class="name">'+g.name+'</div></button>';
   }).join('');
 }
@@ -381,6 +389,7 @@ function openSheet(g){
 function closeSheet(){document.getElementById('mask').classList.remove('show');document.getElementById('sheet').classList.remove('show')}
 document.getElementById('mask').onclick=closeSheet;
 document.getElementById('chips').onclick=function(e){var c=e.target.dataset.cat;if(!c)return;renderChips(c);renderGrid(c);buzz(10);sndClick()};
+document.getElementById('homePager').onclick=function(e){var b=e.target.closest('[data-page]');if(b&&!b.disabled){renderGrid(homeCategory,Number(b.dataset.page));buzz(10)}};
 document.getElementById('grid').onclick=function(e){var card=e.target.closest('.card');if(!card)return;sndClick();buzz(15);openGame(card.dataset.id)};
 var _rb=document.getElementById('randomBtn');if(_rb)_rb.onclick=function(){
   var btn=this,n=0;btn.disabled=true;
@@ -398,6 +407,8 @@ document.getElementById('mainNav').onclick=function(e){
   moveNavPill();
   document.getElementById('view-home').classList.toggle('on',v==='home');
   document.getElementById('view-settings').classList.toggle('on',v==='settings');
+  document.body.classList.toggle('home-screen',v==='home');
+  document.getElementById('cardControls').open=false;
   window.scrollTo(0,0);requestAnimationFrame(positionCategoryPill);buzz(10);
 };
 document.querySelectorAll('.sw').forEach(function(sw){

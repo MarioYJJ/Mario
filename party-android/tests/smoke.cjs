@@ -43,4 +43,15 @@ run('gameTimeout(function(){throw Error("old game callback")},780); BalloonGame.
 assert.equal(pending.size, 0);
 assert.equal(run('G.cells.filter(c=>c.bomb).length'), 3);
 run('exitGame()');
-console.log('PASS: settings fallback, dice completion, exit cancellation, 789 exit cancellation, balloon restart, HTML parity');
+assert.equal(run("document.getElementById('homePager').hidden"),true);
+assert.equal(run("document.getElementById('grid').innerHTML.match(/data-id=/g).length"),5);
+run("GAMES.push({...GAMES[0],id:'test1'},{...GAMES[1],id:'test2'}); renderGrid('全部')");
+assert.equal(run("document.getElementById('homePager').hidden"),false);
+assert.equal(run("document.getElementById('grid').innerHTML.match(/data-id=/g).length"),6);
+run("renderGrid('全部',1)");
+assert.equal(run("document.getElementById('grid').innerHTML.match(/data-id=/g).length"),1);
+assert.equal(run('homePage'),1);
+run("renderGrid('扑克')");
+assert.equal(run('homePage'),0);
+assert.equal(run("document.getElementById('homePager').hidden"),true);
+console.log('PASS: settings fallback, dice completion, exit cancellation, 789 exit cancellation, balloon restart, HTML parity, homepage pagination');
