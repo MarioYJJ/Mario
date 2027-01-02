@@ -713,68 +713,79 @@
   }
 
 
-  /* v2.2.1 viewport fit: reserve the active panel's natural height first.
-     The editor receives the remaining space; only its text scrolls on ordinary phones. */
+  /* v2.2.2: stable editor height, generous targets, natural space below tools. */
   .wrap{
-    --home-btn-height:46px;--home-bar-pad:9px;
+    --home-btn-height:52px;--home-bar-pad:9px;
     padding-top:calc(9px + env(safe-area-inset-top,0px));
     padding-bottom:calc(var(--home-btn-height) + 2 * var(--home-bar-pad) + 9px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   }
   .head{padding:0 1px 10px}
   .studio-label{margin-bottom:3px}
   .head h1{font-size:27px}
-  .head-actions .icon-btn{height:40px}
-  #editorCard{flex:1 1 0;min-height:110px;max-height:none}
-  .draft-head{padding:10px 13px 8px}
+  .head-actions .icon-btn{height:44px;min-width:44px}
+  #editorCard{flex:0 0 clamp(152px,21dvh,190px);min-height:0;max-height:none}
+  .draft-head{padding:9px 13px 8px}
   #editorCard textarea{padding:10px 13px}
-  .editor-foot{padding:4px 7px}
-  .editor-foot .text-btn{min-height:30px;padding:4px 6px}
+  .editor-foot{padding:3px 7px}
+  .editor-foot .text-btn{min-height:40px;padding:4px 7px;font-size:13px}
   .opt-nav{margin:10px 0 8px}
-  .opt-btn{padding:9px 1px}
+  .opt-btn{padding:10px 1px;min-height:46px;font-size:15px}
   .opt-panel.open{flex:0 1 auto;min-height:0;max-height:100%;padding:0 0 2px;overflow-y:auto}
   .opt-panel .group-title{display:none}
-  .opt-panel .row,.two-col .row{min-height:42px;padding:3px 12px;gap:7px}
-  .opt-panel input[type=range]{height:30px}
+  .opt-panel .row,.two-col .row{min-height:56px;padding:4px 12px;gap:8px}
+  .opt-panel input[type=range]{height:44px;touch-action:pan-y}
+  .opt-panel input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:999px}
+  .opt-panel input[type=range]::-webkit-slider-thumb{width:24px;height:24px;margin-top:-10px}
   .opt-panel .seg{padding:2px;gap:2px}
-  .opt-panel .seg button{min-height:29px;padding:4px 7px}
-  .step-btn{width:30px;height:30px}
-  .opt-panel .row .name{min-width:52px;font-size:13px}
-  .opt-panel .row .val{min-width:34px;font-size:12px}
-  .rec-row,.queue-row{row-gap:3px}
-  .rec-row .text-btn,.queue-row .text-btn{min-height:31px;padding:4px 6px}
+  .opt-panel .seg button{min-height:44px;min-width:44px;padding:4px 8px;font-size:14px}
+  .opt-panel .step-btn{width:44px;height:44px;font-size:15px}
+  .opt-panel .row .name{min-width:52px;font-size:15px}
+  .opt-panel .row .val{min-width:34px;font-size:14px}
+  .opt-panel .switch{height:44px;width:54px}
+  .opt-panel .switch .track{inset:6px 0}
+  .opt-panel .switch .track::after{width:26px;height:26px}
+  .opt-panel .switch input:checked + .track::after{transform:translateX(22px)}
+  .rec-row,.queue-row{row-gap:5px}
+  .rec-row .text-btn,.queue-row .text-btn{min-height:44px;font-size:13px;padding:4px 8px}
+  #themeSwatches .swatch{height:44px}
   .theme-preview{margin:0 12px 12px!important;padding:13px!important;font-size:22px!important}
+  .wall-row button{min-height:44px}
   .action-bar{padding-top:9px;padding-bottom:calc(9px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  .btn{min-height:46px}
+  .btn{min-height:52px;font-size:15px}
   #appVersion{padding:9px 0 4px!important}
   @media(max-width:390px){
-    .opt-panel .row,.two-col .row{padding-left:10px;padding-right:10px;gap:5px}
-    .opt-panel .seg button{padding:4px 5px;font-size:12px}
-    #fontMinus,#fontPlus,#speedMinus,#speedPlus{width:27px}
-    .row .name{min-width:44px}
+    .opt-panel .row,.two-col .row{padding-left:9px;padding-right:9px;gap:5px}
+    .opt-panel .seg button{padding:4px 6px;font-size:13px}
+    #fontMinus,#fontPlus,#speedMinus,#speedPlus{width:40px}
+    .opt-panel .row .name{min-width:44px;font-size:14px}
+    .editor-foot .text-btn{font-size:12px;padding:4px 5px}
   }
-  @media(max-height:700px){
-    .wrap{--home-btn-height:43px;--home-bar-pad:7px;padding-top:calc(5px + env(safe-area-inset-top,0px))}
-    .head{padding-bottom:6px}.head h1{font-size:24px}
-    .head-actions .icon-btn{height:38px}
-    .studio-label{font-size:9px;margin-bottom:2px}
-    #editorCard{min-height:103px}
-    .draft-head{padding:7px 11px 6px}
-    #editorCard textarea{padding:8px 11px}
-    .editor-foot{padding:3px 6px}
-    .editor-foot .text-btn{min-height:28px;font-size:11px;padding:3px 5px}
-    .opt-nav{margin:6px 0 6px}
-    .opt-btn{padding:7px 1px}
-    .opt-panel .row,.two-col .row{min-height:36px;padding-top:2px;padding-bottom:2px}
-    .opt-panel input[type=range]{height:27px}
-    .opt-panel .seg button{min-height:27px;padding:3px 5px}
-    .step-btn{height:27px}
-    .switch{height:25px;width:44px}
-    .switch .track::after{width:19px;height:19px}
-    .switch input:checked + .track::after{transform:translateX(19px)}
+  @media(max-height:720px){
+    .wrap{--home-btn-height:46px;--home-bar-pad:7px;padding-top:calc(5px + env(safe-area-inset-top,0px))}
+    .head{padding-bottom:6px}.head h1{font-size:25px}
+    .head-actions .icon-btn{height:42px}
+    .studio-label{font-size:10px;margin-bottom:2px}
+    #editorCard{flex-basis:clamp(112px,19dvh,148px)}
+    .draft-head{padding:6px 11px 5px}
+    #editorCard textarea{padding:7px 11px}
+    .editor-foot{padding:2px 6px}
+    .editor-foot .text-btn{min-height:34px;font-size:11px;padding:3px 5px}
+    .opt-nav{margin:5px 0 5px}
+    .opt-btn{padding:5px 1px;min-height:42px;font-size:13px}
+    .opt-panel .row,.two-col .row{min-height:46px;padding-top:1px;padding-bottom:1px}
+    .opt-panel input[type=range]{height:42px}
+    .opt-panel .seg{padding:1px}
+    .opt-panel .seg button{min-height:42px;min-width:40px;padding:3px 4px}
+    .opt-panel .step-btn{height:42px}
     .action-bar{padding-top:7px;padding-bottom:calc(7px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-    .btn{min-height:43px}
+    .btn{min-height:46px;font-size:14px}
   }
 
+  @media(max-height:600px){
+    .opt-panel .row,.two-col .row{min-height:44px;padding-top:0;padding-bottom:0}
+    .opt-nav{margin-bottom:4px}
+    .head{padding-bottom:4px}
+  }
 </style>
 </head>
 <body>
@@ -1681,7 +1692,7 @@
   renderPlayBtn();
 })();
 </script>
-<div id="appVersion" style="text-align:center;padding:18px 0 28px;font-size:13px;color:rgba(120,130,150,.85);letter-spacing:.5px">提词器 v2.2.1</div>
+<div id="appVersion" style="text-align:center;padding:18px 0 28px;font-size:13px;color:rgba(120,130,150,.85);letter-spacing:.5px">提词器 v2.2.2</div>
 <script>
 (function(){
   var editorCard=document.getElementById('editorCard');
