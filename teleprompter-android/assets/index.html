@@ -626,6 +626,92 @@
   }
   @media(prefers-reduced-motion:reduce){.home-toast,.opt-btn,.icon-btn,.text-btn,.stage .cbtn{transition:none}}
 
+
+  /* STUDIO 2.2 — editorial, monochrome instrument panel */
+  html[data-ui-theme="dark"]{
+    --label:#f5f3ee;--label2:#a3a5a8;--label3:#77797d;
+    --glass:#17181b;--glass-strong:#1c1e21;--glass-border:#303238;
+    --glass-shadow:none;--fill:#24262a;--sep:#303238;--track:#3c3e42;
+    --seg-on:#36383c;--blue:#f6f3e9;--cyan:#dbd8cf;--primary-ink:#141517;
+    --mesh:#0d0e10;--red:#ff8b7d;
+  }
+  html[data-ui-theme="light"],:root{
+    --label:#16171a;--label2:#62656c;--label3:#777a80;
+    --glass:#fff;--glass-strong:#fff;--glass-border:#d9dadd;
+    --glass-shadow:none;--fill:#ecedf0;--sep:#e0e1e4;--track:#c4c6cb;
+    --seg-on:#fff;--blue:#16171a;--cyan:#292b2f;--primary-ink:#fff;
+    --mesh:#f2f2f0;--red:#ad4035;
+  }
+  html[data-ui-theme="dark"]{color-scheme:dark}
+  html[data-ui-theme="light"]{color-scheme:light}
+  .wrap{padding:16px 16px calc(108px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding-top:calc(16px + env(safe-area-inset-top,0px))}
+  .head{padding:0 1px 14px;align-items:center}
+  .head h1{font-size:29px;font-weight:750;letter-spacing:-.06em;line-height:1.15}
+  .studio-label{display:flex;align-items:center;gap:6px;margin-bottom:5px;color:var(--label2);font-size:10px;font-weight:700;letter-spacing:.14em}
+  .studio-label:before{content:"";width:6px;height:6px;border-radius:50%;background:#e76d57;box-shadow:0 0 0 3px #e76d571a}
+  .head-actions .icon-btn{border:1px solid var(--glass-border);background:var(--glass)!important;border-radius:12px;box-shadow:none;height:43px}
+  .group{background:var(--glass);border:1px solid var(--glass-border);box-shadow:none;border-radius:16px;backdrop-filter:none;-webkit-backdrop-filter:none}
+  #editorCard{flex-basis:clamp(176px,34dvh,310px);border-radius:20px;overflow:hidden;position:relative}
+  .draft-head{padding:15px 16px 10px;border-bottom:1px solid var(--sep)}
+  .draft-head strong{font-size:15px;font-weight:700;letter-spacing:.03em}
+  #draftStatus{font-size:11px;font-weight:500;color:var(--label2)}
+  #draftStatus.unsaved:before{background:#e76d57}
+  #draftStatus:before{content:"";display:inline-block;width:6px;height:6px;margin-right:5px;background:#7bb68c;border-radius:50%;vertical-align:1px}
+  #editorCard textarea{background:none;color:var(--label);border:0;padding:14px 16px;letter-spacing:.01em}
+  .editor-foot{padding:7px 10px;background:var(--fill);border-top:1px solid var(--sep);display:flex;align-items:center}
+  .editor-foot .text-btn{font-size:12px;min-height:32px;padding:5px 7px;border-radius:8px}
+  #stats{font-variant-numeric:tabular-nums;font-size:11px}
+  .opt-nav{margin:17px 0 10px;background:transparent;border:0;border-bottom:1px solid var(--sep);border-radius:0;padding:0;gap:0}
+  .opt-btn{border:0;border-radius:0;padding:12px 1px 11px;color:var(--label2);font-size:13px;position:relative}
+  .opt-btn.on{background:none;border:0;box-shadow:none;color:var(--label);font-weight:730}
+  .opt-btn.on:after{content:"";height:3px;border-radius:3px;position:absolute;bottom:-1px;left:20%;right:20%;background:var(--blue)}
+  .opt-panel .group-title{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--label2);margin:5px 3px 9px}
+  .opt-panel .row,.two-col .row{padding:10px 13px;min-height:48px}
+  .row .name{font-weight:580}
+  .row .val{font-variant-numeric:tabular-nums}
+  input[type=range]::-webkit-slider-runnable-track{height:3px;background:linear-gradient(to right,var(--blue) var(--fill-p,50%),var(--track) var(--fill-p,50%))}
+  input[type=range]::-webkit-slider-thumb{border:2px solid var(--glass);background:var(--blue);box-shadow:0 0 0 1px var(--blue);width:17px;height:17px;margin-top:-7px}
+  .switch .track{background:var(--track)}
+  .switch input:checked + .track{background:var(--blue)}
+  .switch input:checked + .track::after{background:var(--primary-ink)}
+  .seg{border:0;border-radius:9px;background:var(--fill)}
+  .seg button{border-radius:7px}
+  .seg button.on{box-shadow:none}
+  .step-btn{border:1px solid var(--glass-border);border-radius:8px}
+  .action-bar{width:100%;bottom:0;padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));border:0;border-top:1px solid var(--sep);border-radius:0;background:var(--mesh);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+  .action-inner{max-width:728px;margin:auto;gap:8px}
+  .btn{min-height:52px;border-radius:12px;font-size:14px;font-weight:700}
+  .btn-primary,.archive-actions .primary,.glass-modal .ok{background:var(--blue);color:var(--primary-ink);box-shadow:none}
+  .btn-secondary{background:var(--glass);border:1px solid var(--glass-border)}
+  .archive-page{background:var(--mesh)}
+  .archive-item{border-radius:12px;box-shadow:none;background:var(--glass);border:1px solid var(--glass-border)}
+  .archive-folders button{border-radius:8px}
+  .glass-modal{border-radius:16px}
+  .stage .glass{background:#18191cec;border-color:#33363a;box-shadow:none}
+  .stage.theme-light .glass,.stage.theme-cream .glass{background:#f6f4eeed;border-color:#d5d6d7;color:#16171a}
+  .stage .play-btn{background:#f1efe7;color:#101114;box-shadow:none}
+  .stage .top-bar,.stage .bottom-bar{border-radius:14px}
+  .stage .speed-val{font-variant-numeric:tabular-nums}
+  .home-toast{background:#25272a;border:1px solid #484b50;border-radius:12px}
+  #undoDraft[hidden]{display:none}
+  #undoDraft{color:var(--label);border:1px solid var(--glass-border)}
+  :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+  @media(max-width:390px){
+    .wrap{padding-left:12px;padding-right:12px}
+    .head h1{font-size:26px}
+    .action-bar{padding-left:12px;padding-right:12px}
+    .opt-btn{font-size:12px}
+    .editor-foot .acts{flex-wrap:wrap}
+  }
+  @media(max-height:640px){
+    .wrap{padding-top:calc(6px + env(safe-area-inset-top,0px));padding-bottom:calc(80px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .head{padding-bottom:7px}.studio-label{margin-bottom:2px}.head h1{font-size:24px}
+    #editorCard{flex-basis:clamp(124px,29dvh,175px)}
+    .draft-head{padding:8px 12px}.editor-foot{padding:4px 7px}
+    .opt-nav{margin-top:7px;margin-bottom:5px}.opt-btn{padding:7px 1px}
+    .btn{min-height:44px}.action-bar{padding-top:7px;padding-bottom:calc(7px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  }
+
 </style>
 </head>
 <body>
@@ -633,7 +719,7 @@
 <div class="wrap" id="editorView">
   <div class="head">
     <div>
-      <h1>提词器</h1>
+      <div class="studio-label">STUDIO / 录制工作台</div><h1>提词器</h1>
     </div>
     <div class="head-actions">
       <button class="icon-btn head-archive" id="quickArchive" type="button" aria-label="打开稿件存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M8 13h8"/></svg>存档</button>
@@ -652,7 +738,7 @@
       <span class="acts">
         <button class="text-btn" id="tidyBtn">一键整理</button>
         <button class="text-btn" id="sampleBtn">填入示例</button>
-        <button class="text-btn danger" id="clearBtn">清空</button>
+        <button class="text-btn" id="undoDraft" hidden>撤销</button><button class="text-btn danger" id="clearBtn">清空</button>
       </span>
     </div>
   </div>
@@ -864,6 +950,22 @@
     floatAlpha:80, queue:[], queueIdx:-1,
   };
 
+  /* Persist only validated user preferences, not transient playback state. */
+  var prefs = {};
+  try { prefs = JSON.parse(localStorage.getItem("tele_prefs") || "{}") || {}; } catch(e){}
+  var ranges = {font:[14,110],lh:[1.15,2.1],pad:[3,22],speed:[10,200]};
+  Object.keys(ranges).forEach(function(k){
+    if(typeof prefs[k] === "number" && Number.isFinite(prefs[k])) state[k] = Math.max(ranges[k][0], Math.min(ranges[k][1],prefs[k]));
+  });
+  ["bold","line","mirror"].forEach(function(k){if(typeof prefs[k] === "boolean") state[k]=prefs[k]});
+  var choices={align:["left","center"],mode:["flat","scroll"],countdown:[0,3,5],theme:["dark","light","yellow","green","blue","purple","cream","red"]};
+  Object.keys(choices).forEach(function(k){if(choices[k].indexOf(prefs[k])>=0) state[k]=prefs[k]});
+  function savePrefs(){
+    var out={};
+    Object.keys(ranges).concat(["bold","line","mirror"]).concat(Object.keys(choices)).forEach(function(k){out[k]=state[k]});
+    try{localStorage.setItem("tele_prefs",JSON.stringify(out));}catch(e){}
+  }
+  window.__teleTheme=function(){return state.theme;};
   try { localStorage.removeItem("tele_eye"); } catch(e){}
   try { state.floatAlpha = +localStorage.getItem("tele_float_alpha") || 80; } catch(e){}
   try { var q=JSON.parse(localStorage.getItem("tele_queue") || "[]"); if(Array.isArray(q)) state.queue=q.filter(function(x){return x&&typeof x.text==="string"&&typeof x.name==="string";}); } catch(e){}
@@ -885,6 +987,9 @@
     $("boldSwitch").checked = state.bold;
     $("lineSwitch").checked = state.line;
     $("mirrorSwitch").checked = state.mirror;
+    [["alignSeg","align","align"],["countSeg","count","countdown"]].forEach(function(a){
+      Array.prototype.forEach.call($(a[0]).children,function(x){x.classList.toggle("on",String(x.dataset[a[1]])===String(state[a[2]]))});
+    });
     Array.prototype.forEach.call($("modeSeg").children, function(x){ x.classList.toggle("on", x.dataset.mode === state.mode); });
     var flat = state.mode === "flat";
     ["speedRow","countRow"].forEach(function(id){ $(id).classList.toggle("disabled", flat); });
@@ -896,6 +1001,7 @@
     applyStage();
   }
   function applyStage(){
+    savePrefs();
     stage.style.setProperty("--p-size", state.font + "px");
     stage.style.setProperty("--p-lh", state.lh);
     stage.style.setProperty("--p-pad", state.pad + "%");
@@ -907,6 +1013,7 @@
       + (state.line ? "" : " no-line")
       + (state.mode === "flat" ? " flat" : "")
       + (state.ended ? " ended" : "")
+      + (stage.classList.contains("text-shadow") ? " text-shadow" : "")
       + (isRotated() ? " rotated" + (state.flip ? " flip" : "") : "")
       + (stage.classList.contains("hide-chrome") && state.open ? " hide-chrome" : "");
     document.body.classList.toggle("prompting", state.open);
@@ -1040,8 +1147,7 @@
   function loadQueueScript(idx){
     if (idx < 0 || idx >= state.queue.length) return false;
     state.queueIdx = idx;
-    editor.value = state.queue[idx].text;
-    updateStats();
+    replaceDraft(state.queue[idx].text);
     renderQueueLabel();
     return true;
   }
@@ -1063,7 +1169,7 @@
     });
   }
   segWire("alignSeg", "align", function(v){ state.align = v; applyStage(); });
-  segWire("countSeg", "count", function(v){ state.countdown = +v; });
+  segWire("countSeg", "count", function(v){ state.countdown = +v; savePrefs(); });
   segWire("modeSeg", "mode", function(v){ state.mode = v; syncSettings(); });
   $("themeSwatches").addEventListener("click", function(e){
     var b = e.target.closest("button"); if(!b) return;
@@ -1077,8 +1183,8 @@
     return Math.floor(sec/60) + ":" + String(sec%60).padStart(2,"0");
   }
   function updateStats(){
-    try { localStorage.setItem("tele_draft", editor.value); $("draftStatus").textContent=editor.value ? "已保存到本机" : "本地草稿"; }
-    catch(e){ $("draftStatus").textContent="草稿未保存"; }
+    try { localStorage.setItem("tele_draft", editor.value); $("draftStatus").textContent=editor.value ? "已保存到本机" : "本地草稿"; $("draftStatus").classList.remove("unsaved"); }
+    catch(e){ $("draftStatus").textContent="草稿未保存"; $("draftStatus").classList.add("unsaved"); }
     var plain = editor.value.replace(/\[[^\]]{1,12}\]/g, "").replace(/\*/g, "");
     var chars = plain.replace(/\s/g,"").length;
     var sec = chars / 4; /* ~240 chars/min speaking pace */
@@ -1086,6 +1192,18 @@
       ? " · 朗读约 " + fmtTime(sec) + (sec > 60 ? " · 超过60秒" : "") : "");
     $("stats").style.color = sec > 60 ? "#e8590c" : "";
   }
+  var previousDraft=null;
+  function replaceDraft(text){
+    if(text===editor.value)return;
+    previousDraft=editor.value; $("undoDraft").hidden=false;
+    editor.value=text; updateStats();
+  }
+  $("undoDraft").addEventListener("click",function(){
+    if(previousDraft===null)return;
+    editor.value=previousDraft; previousDraft=null; $("undoDraft").hidden=true;updateStats();
+    toast("已恢复之前的稿件");
+  });
+  window.__replaceTeleDraft=replaceDraft;
   function tidyScript(){
     var t = editor.value.replace(/\r\n?/g, "\n");
     t = t.split("\n").map(function(line){
@@ -1100,19 +1218,18 @@
       if (para.length <= 90 || para.indexOf("\n") !== -1) return para;
       return para.replace(/([。！？])\s*/g, "$1\n").replace(/\n$/, "");
     }).join("\n\n");
-    editor.value = t.trim();
-    updateStats(); editor.focus();
+    replaceDraft(t.trim()); editor.focus();
     toast("整理好了，去掉空行和多余空格");
   }
   $("tidyBtn").addEventListener("click", tidyScript);
   editor.addEventListener("input", updateStats);
-  $("sampleBtn").addEventListener("click", function(){ editor.value = SAMPLE; updateStats(); editor.focus(); });
-  $("clearBtn").addEventListener("click", function(){ editor.value = ""; updateStats(); editor.focus(); });
+  $("sampleBtn").addEventListener("click", function(){ replaceDraft(SAMPLE); editor.focus(); });
+  $("clearBtn").addEventListener("click", function(){ replaceDraft(""); editor.focus(); });
   $("importBtn").addEventListener("click", function(){ $("fileInput").click(); });
   $("fileInput").addEventListener("change", function(e){
     var f = e.target.files[0]; if(!f) return;
     var reader = new FileReader();
-    reader.onload = function(){ editor.value = String(reader.result || ""); updateStats(); };
+    reader.onload = function(){ replaceDraft(String(reader.result || "")); };
     reader.onerror = function(){ toast("读取失败，请重新选择文本文件"); };
     reader.readAsText(f);
     e.target.value = "";
@@ -1213,6 +1330,7 @@
     try {
       if (navigator.wakeLock && !wakeLock) {
         navigator.wakeLock.request("screen").then(function(w){
+          if(!state.open || !state.playing){w.release();return;}
           wakeLock = w;
           w.addEventListener("release", function(){ wakeLock = null; });
         }).catch(function(){});
@@ -1220,6 +1338,7 @@
     } catch(e){}
   }
   document.addEventListener("visibilitychange", function(){
+    if (document.hidden && state.counting) cancelCountdown();
     if (document.hidden && state.playing) pause();
     else if (!document.hidden && state.open && state.playing) requestWakeLock();
   });
@@ -1375,7 +1494,7 @@
 
   $("startLandscape").addEventListener("click", function(){ startPrompt(true); });
   $("startPortrait").addEventListener("click", function(){ startPrompt(false); });
-  $("floatBtn").addEventListener("click", function(){ if(window.AndroidFloat) AndroidFloat.startFloat(editor.value.trim(), state.floatAlpha, state.font); else toast("悬浮提词请在 APK 里使用"); });
+  $("floatBtn").addEventListener("click", function(){ if(!editor.value.trim()){toast("请先输入稿件");return;} if(window.AndroidFloat) AndroidFloat.startFloat(editor.value.trim(), state.floatAlpha, state.font); else toast("悬浮提词请在 APK 里使用"); });
   $("exitBtn").addEventListener("click", exitPrompt);
   $("orientBtn").addEventListener("click", function(){
     if (state.landscape) goPortrait(); else goLandscape();
@@ -1499,13 +1618,14 @@
   renderPlayBtn();
 })();
 </script>
-<div id="appVersion" style="text-align:center;padding:18px 0 28px;font-size:13px;color:rgba(120,130,150,.85);letter-spacing:.5px">提词器 v2.1.2</div>
+<div id="appVersion" style="text-align:center;padding:18px 0 28px;font-size:13px;color:rgba(120,130,150,.85);letter-spacing:.5px">提词器 v2.2.0</div>
 <script>
 (function(){
   var editorCard=document.getElementById('editorCard');
   var titles=[].slice.call(document.querySelectorAll('.group-title'));
   var panels={};
   var names=['文字样式','提词模式','工具','底色','设置'];
+  var tabLabels=['文字','播放','工具','配色','设置'];
   var nav=document.createElement('div'); nav.className='opt-nav';
   editorCard.after(nav);
   titles.forEach(function(t,i){
@@ -1522,8 +1642,8 @@
     +'<button id="wallReset">恢复默认背景</button></div>'
     +'<input type="file" id="wallInput" accept="image/*" hidden></div>';
   nav.after(sp); panels['设置']=sp;
-  names.forEach(function(name){
-    var b=document.createElement('button'); b.className='opt-btn'; b.textContent=name;
+  names.forEach(function(name,i){
+    var b=document.createElement('button'); b.className='opt-btn'; b.textContent=tabLabels[i]; b.setAttribute('aria-label',name);
     b.addEventListener('click',function(){
       
       names.forEach(function(n){panels[n].classList.remove('open')});
@@ -1580,6 +1700,7 @@
     b.className='swatch sw-'+t[0]; b.dataset.theme=t[0]; b.textContent='Aa'; b.setAttribute('aria-label',t[1]);
     sw.appendChild(b);
   });
+  [].forEach.call(sw.children,function(b){b.classList.toggle('on',b.dataset.theme===window.__teleTheme())});
   // font family + letter spacing + shadow rows in text panel
   function groupByTitle(t){
     var panels=document.querySelectorAll('.opt-panel');
@@ -1614,7 +1735,7 @@
   textGroup.insertBefore(srow, textGroup.children[2] || null);
   var sInput=srow.querySelector('input'), sVal=srow.querySelector('.val');
   function applySpacing(){stage.style.setProperty('--p-spacing',(extra.spacing==null?0:extra.spacing)/100+'em');
-    sInput.style.setProperty('--fill-n',(extra.spacing==null?0:extra.spacing)/12);}
+    sInput.style.setProperty('--fill-n',(extra.spacing==null?0:extra.spacing)/12);sInput.style.setProperty('--fill-p',((extra.spacing||0)/12*100)+'%');}
   applySpacing();
   sInput.addEventListener('input',function(){extra.spacing=+sInput.value;sVal.textContent=sInput.value;save();applySpacing();});
 
@@ -1689,17 +1810,9 @@
 (function(){
   var editor=document.getElementById('editor');
   var stage=document.getElementById('stage');
-  // font always starts at 默认
-  try{
-    var extra=JSON.parse(localStorage.getItem('tele_extra')||'{}');
-    delete extra.font;
-    localStorage.setItem('tele_extra',JSON.stringify(extra));
-  }catch(e){}
-  stage.style.setProperty('--p-font','"PingFang SC","Microsoft YaHei",sans-serif');
-  editor.style.fontFamily='"PingFang SC","Microsoft YaHei",sans-serif';
-  document.querySelectorAll('.font-seg button').forEach(function(b){
-    b.classList.toggle('on', b.textContent.trim()==='黑体');
-  });
+  // Preserve the user's selected font from the earlier settings initialization.
+  var chosen=stage.style.getPropertyValue('--p-font');
+  if(chosen)editor.style.fontFamily=chosen;
   // live preview: 字间距 + 行距 in editor
   function syncPreview(){
     var spacing=stage.style.getPropertyValue('--p-spacing');
@@ -1835,8 +1948,7 @@ window.__marioBack=function(){
       item.querySelector('.t').textContent=file.name;
       item.querySelector('.d').textContent=date+' · '+file.text.length+' 字';
       item.querySelectorAll('button')[0].addEventListener('click',function(){
-        editor.value=file.text;
-        editor.dispatchEvent(new Event('input',{bubbles:true}));
+        window.__replaceTeleDraft(file.text);
         page.classList.remove('open');
       });
       item.querySelectorAll('button')[1].addEventListener('click',async function(){
@@ -1886,8 +1998,8 @@ window.__marioBack=function(){
 <script>
 (function(){
   var mq=window.matchMedia('(prefers-color-scheme: dark)');
-  var mode='follow';
-  try{mode=localStorage.getItem('tele_ui_theme')||'follow';}catch(e){}
+  var mode='dark';
+  try{var saved=localStorage.getItem('tele_ui_theme');if(['light','dark','follow'].indexOf(saved)>=0)mode=saved;}catch(e){}
   function apply(){
     var sysDark = (window.AndroidTheme && AndroidTheme.isDark) ? AndroidTheme.isDark() : mq.matches;
     var dark = mode==='dark' || (mode==='follow' && sysDark);
