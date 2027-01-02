@@ -325,7 +325,7 @@ h1{font-size:clamp(30px,9.5vw,40px)}
   <div class="view" id="view-settings">
     <div class="setrow glass"><div><div class="t">震动</div><div class="d">抽中、爆炸等关键时刻震一下</div></div><button class="sw" data-set="vibrate" aria-label="震动"></button></div>
     <div class="setrow glass"><div><div class="t">音效</div><div class="d">摇骰碰撞、气球爆炸等声音</div></div><button class="sw" data-set="sound" aria-label="音效"></button></div>
-    <footer>酒桌游戏 · v1.3.5</footer>
+    <footer>酒桌游戏 · v1.3.6</footer>
   </div>
 </div>
 <nav class="nav glass" id="mainNav"><div class="navpill" id="navPill"></div>
@@ -444,7 +444,10 @@ function diceRowHTML(dice,cls){return '<div class="dicerow">'+dice.map(function(
 function getRoster(){try{var names=JSON.parse(localStorage.getItem('party_roster')||'[]');return Array.isArray(names)?names.filter(function(n){return typeof n==='string'}):[]}catch(e){return[]}}
 function saveRoster(names){try{localStorage.setItem('party_roster',JSON.stringify(names))}catch(e){toast('名单暂未保存')}}
 function setGame(html){document.getElementById('gwrap').innerHTML=html;window.scrollTo(0,0)}
-function ghead(title,sub){return '<div class="ghead"><button class="backbtn" data-act="exit">←</button><div><div class="gtitle">'+title+'</div><div class="gsub">'+sub+'</div></div></div>'}
+function ghead(title,sub){
+  var name=String(title).replace(/^(?:🎲|🃏|🎈|👆|🍺)\s*/u,'');
+  return '<div class="ghead"><button type="button" class="backbtn" data-act="exit" aria-label="返回游戏首页"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><div class="ghead-copy"><div class="gtitle" role="heading" aria-level="2">'+esc(name)+'</div><div class="gsub">'+sub+'</div></div></div>'
+}
 var G=null,gameTimers=new Set();
 function gameTimeout(fn,ms){var id=setTimeout(function(){gameTimers.delete(id);fn()},ms);gameTimers.add(id);return id}
 function gameInterval(fn,ms){var id=setInterval(fn,ms);gameTimers.add(id);return id}

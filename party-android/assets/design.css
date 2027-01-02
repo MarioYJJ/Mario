@@ -295,3 +295,30 @@ body.home-screen .nav{bottom:calc(12px + env(safe-area-inset-bottom))}
 .wall-adjust label{display:flex;justify-content:space-between;font-size:14px;color:#ffffffe0}
 .wall-adjust input{display:block;width:100%;height:40px;accent-color:#c9f1dc}
 #view-settings.on{padding-top:20px}
+
+/* v1.3.6 — unified compact game navigation, independent of wallpaper brightness. */
+.ghead{
+  top:calc(36px + env(safe-area-inset-top));left:18px;right:18px;
+  display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;
+  min-height:66px;padding:7px 10px;border:1px solid #ffffff26;border-radius:20px;
+  background:rgba(17,19,23,.76);box-shadow:0 8px 22px #0002;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+.ghead::after{content:"";width:44px}
+.ghead .backbtn{
+  width:44px;height:44px;display:grid;place-items:center;
+  border-radius:13px;background:#ffffff0d;border:1px solid #ffffff1f;
+  box-shadow:none;color:#fff;flex:none;cursor:pointer;
+}
+.ghead-copy{text-align:center;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px}
+.ghead .gtitle{color:#fff;font-size:20px;font-weight:740;letter-spacing:.02em;line-height:1.2}
+.ghead .gsub{color:#ffffffad;font-size:12px;line-height:1.35;margin:0;max-width:100%;overflow:hidden;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.gwrap{padding-top:calc(116px + env(safe-area-inset-top))}
+@media(max-height:700px){
+ .ghead{top:calc(24px + env(safe-area-inset-top));min-height:60px;padding:5px 8px;border-radius:17px}
+ .gwrap{padding-top:calc(97px + env(safe-area-inset-top))}
+}
+@media(max-width:350px){
+ .ghead{left:12px;right:12px;gap:5px;grid-template-columns:44px minmax(0,1fr) 44px}
+ .ghead .gtitle{font-size:18px}.ghead .gsub{font-size:11px}
+}

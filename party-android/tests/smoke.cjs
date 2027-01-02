@@ -25,6 +25,14 @@ const run = code => vm.runInContext(code, ctx);
 run(script);
 assert.equal(run('settings.vibrate'), true);
 assert.equal(run('GAMES.length'), 5);
+for (const [title,name] of [['🎲 大话骰','大话骰'],['🃏 小姐牌','小姐牌'],['🎈 气球炸弹','气球炸弹'],['👆 点击轮盘','点击轮盘'],['🍺 789','789']]){
+ const header=run('ghead('+JSON.stringify(title)+',"动态说明")');
+ assert.ok(header.includes('>'+name+'</div>'));
+ assert.ok(header.includes('动态说明'));
+ assert.ok(header.includes('data-act="exit"'));
+ assert.ok(header.includes('aria-label="返回游戏首页"'));
+ assert.ok(!header.includes(title));
+}
 run('openGame("dice"); DiceGame.shake()');
 assert.equal(run('gameTimers.size'), 1);
 assert.equal(run('diceSound.paused'), false);
