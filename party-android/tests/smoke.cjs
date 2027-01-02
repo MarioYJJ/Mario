@@ -15,7 +15,9 @@ const timer = (fn, ms) => {const id = ++nextId; pending.set(id, {fn, ms}); retur
 const cancel = id => pending.delete(id);
 const doc = {body:element(), getElementById(id){if(!elements.has(id))elements.set(id,element());return elements.get(id)},
   querySelector(){return element()}, querySelectorAll(){return []}, addEventListener(){}};
-const ctx = vm.createContext({
+const audioEvents=[];
+function Audio(src){this.src=src;this.paused=true;this.play=()=>{this.paused=false;audioEvents.push('play:'+src);return Promise.resolve()};this.pause=()=>{this.paused=true;audioEvents.push('pause:'+src)}}
+const ctx = vm.createContext({Audio,
   document:doc, window:{scrollTo(){},addEventListener(){}}, localStorage:{getItem(k){return k==='party_settings'?'broken-json':null},setItem(){}},
   navigator:{}, requestAnimationFrame(){}, setTimeout:timer, setInterval:timer, clearTimeout:cancel, clearInterval:cancel,
 });
@@ -25,9 +27,15 @@ assert.equal(run('settings.vibrate'), true);
 assert.equal(run('GAMES.length'), 5);
 run('openGame("dice"); DiceGame.shake()');
 assert.equal(run('gameTimers.size'), 1);
+assert.equal(run('diceSound.paused'), false);
+assert.equal(audioEvents.filter(x=>x==='play:dice-shake.wav').length,1);
 run('exitGame()');
 assert.equal(pending.size, 0);
 assert.equal(doc.onmouseup, null);
+assert.equal(run('diceSound.paused'),true);
+run('settings.sound=false;openGame("dice");DiceGame.shake()');
+assert.equal(audioEvents.filter(x=>x==='play:dice-shake.wav').length,1);
+run('exitGame();settings.sound=true');
 run('openGame("dice"); DiceGame.shake()');
 const task = [...pending.entries()][0];
 pending.delete(task[0]); task[1].fn();
@@ -54,4 +62,8 @@ assert.equal(run('homePage'),1);
 run("renderGrid('扑克')");
 assert.equal(run('homePage'),0);
 assert.equal(run("document.getElementById('homePager').hidden"),true);
-console.log('PASS: settings fallback, dice completion, exit cancellation, 789 exit cancellation, balloon restart, HTML parity, homepage pagination');
+assert.ok(html.includes('data-view="wallpapers"'));
+assert.ok(html.includes('data-set="sound"'));
+assert.ok(fs.existsSync(path.join(__dirname,'../assets/dice-shake.wav')));
+for(const name of ['retro-night.webp','midnight-blue.webp'])assert.ok(fs.existsSync(path.join(__dirname,'../assets/wallpapers',name)));
+console.log('PASS: sound on/off and exit stop, wall assets, settings fallback, dice completion, exit cancellation, 789 exit cancellation, balloon restart, HTML parity, homepage pagination');

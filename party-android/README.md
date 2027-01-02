@@ -1,6 +1,6 @@
-# 酒桌游戏 · Android v1.3.3
+# 酒桌游戏 · Android v1.3.5
 
-完整 Android 源码，包含 5 款游戏、素描线稿、三张壁纸及默认极光背景、玻璃卡片界面、动画、音效与设置。
+完整 Android 源码，包含 5 款游戏、素描线稿、五张壁纸及默认极光背景、玻璃卡片界面、动画、音效与设置。
 
 ## 构建
 需要 JDK 17、Android SDK Platform 34、Android Build Tools 34.0.0、zip、Bash。
@@ -10,7 +10,7 @@ bash build5.sh
 ```
 生成 PartyGame.apk。可通过 KEYSTORE、KEY_ALIAS、KS_PASS、KEY_PASS 环境变量指定已有签名。请勿把签名私钥或密码提交到公开仓库。
 
-应用显示名：酒桌游戏；版本：1.3.3；versionCode：6；applicationId：com.mario.party.compat（为了保留现有安装的升级路径）。覆盖安装必须与已安装 APK 的 applicationId 和签名一致。如需覆盖 Muse 原签名的其他包，请使用原始包名及原签名，并递增 versionCode。
+应用显示名：酒桌游戏；版本：1.3.5；versionCode：8；applicationId：com.mario.party。覆盖安装必须与已安装 APK 的 applicationId 和签名一致。如需覆盖 Muse 原签名的其他包，请使用原始包名及原签名，并递增 versionCode。
 
 ## 验证
 ```bash
@@ -31,3 +31,9 @@ npx playwright install chromium
 node tests/layout.cjs
 ```
 此测试覆盖 320×480 至 430×930 等不同视口、筛选、分页、设置页、游戏返回。
+
+## v1.3.5 壁纸页面
+
+底部导航独立「壁纸」页面，新增夜场复古、午夜蓝涂鸦两款内置 WebP，保留三款原壁纸、默认极光和相册自定义壁纸。原默认设置不变；新增主题默认压暗 20%，选中后本机记忆。设置页面仅保留系统设置。
+
+- 大话骰新增约 0.95 秒离线摇骰音效；仅摇骰时播放，退出或切到后台停止。设置新增独立音效开关，默认开启，控制摇骰与原有爆炸音效。

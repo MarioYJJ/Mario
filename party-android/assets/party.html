@@ -300,8 +300,6 @@ h1{font-size:clamp(30px,9.5vw,40px)}
         <input id="artOpacity" type="range" min="0" max="75" step="1">
         <label for="artSize">画面大小 <output id="sizeVal"></output></label>
         <input id="artSize" type="range" min="65" max="145" step="5">
-        <label for="wallDim">壁纸压暗 <output id="dimVal"></output></label>
-        <input id="wallDim" type="range" min="0" max="80" step="5">
         <label class="toggle-line"><span>保留原游戏图标</span><input id="showIcons" type="checkbox"></label>
         <div class="preview-actions"><button type="button" id="resetDesign" class="chip">恢复默认调整</button></div>
       </div>
@@ -311,20 +309,28 @@ h1{font-size:clamp(30px,9.5vw,40px)}
     <div class="home-pager" id="homePager" hidden></div>
     <footer>新游戏做一款上一款<br>适量饮酒，快乐至上</footer>
   </div>
-  <div class="view" id="view-settings">
+  <div class="view" id="view-wallpapers">
+    <div class="setrow glass"><div><div class="t">自定义壁纸</div><div class="d">从相册选一张图片做背景</div></div><button class="chip" id="pickBg">选取图片</button></div>
+    <input type="file" id="bgFile" accept="image/*" style="display:none">
     <section class="wall-section glass" aria-labelledby="wallTitle">
       <div class="wall-heading"><h2 id="wallTitle">壁纸</h2><span id="selectedWall"></span></div>
       <p class="wall-intro">点击即可应用到整个游戏界面</p>
       <div class="wall-grid" id="wallGrid"></div>
+      <div class="wall-adjust">
+        <label for="wallDim">壁纸压暗 <output id="dimVal"></output></label>
+        <input id="wallDim" type="range" min="0" max="80" step="5">
+      </div>
     </section>
+  </div>
+  <div class="view" id="view-settings">
     <div class="setrow glass"><div><div class="t">震动</div><div class="d">抽中、爆炸等关键时刻震一下</div></div><button class="sw" data-set="vibrate" aria-label="震动"></button></div>
-    <div class="setrow glass"><div><div class="t">自定义壁纸</div><div class="d">从相册选一张图片做背景</div></div><button class="chip" id="pickBg">选取图片</button></div>
-    <input type="file" id="bgFile" accept="image/*" style="display:none">
-    <footer>酒桌游戏 · v1.3.3</footer>
+    <div class="setrow glass"><div><div class="t">音效</div><div class="d">摇骰碰撞、气球爆炸等声音</div></div><button class="sw" data-set="sound" aria-label="音效"></button></div>
+    <footer>酒桌游戏 · v1.3.5</footer>
   </div>
 </div>
 <nav class="nav glass" id="mainNav"><div class="navpill" id="navPill"></div>
   <button class="on" data-view="home">游戏</button>
+  <button data-view="wallpapers">壁纸</button>
   <button data-view="settings">设置</button>
 </nav>
 <div id="gameView"><div class="gwrap" id="gwrap"></div></div>
@@ -337,7 +343,20 @@ try{var saved=JSON.parse(localStorage.getItem('party_settings')||'{}');if(saved&
 function saveSettings(){try{localStorage.setItem('party_settings',JSON.stringify(settings))}catch(e){toast('设置暂未保存')}document.body.classList.toggle('noanim',!settings.anim)}
 function buzz(ms){if(settings.vibrate===true&&navigator.vibrate)navigator.vibrate(ms)}
 function tone(){}function sndClick(){}function sndCard(){}function sndFlip(){}function sndCup(){}function sndPop(){}function sndTick(){}function sndWin(){}function sndLose(){}
-function sndDice(){}function sndBoom(){if(settings.sound!==false&&window.Android&&Android.playSound)Android.playSound('boom')}
+var diceSound=null;
+function stopDiceSound(){
+  if(!diceSound)return;
+  try{diceSound.pause();diceSound.currentTime=0}catch(e){}
+}
+function sndDice(){
+  if(settings.sound===false)return;
+  try{
+    if(!diceSound){diceSound=new Audio('dice-shake.wav');diceSound.preload='auto';diceSound.volume=.85}
+    stopDiceSound();
+    var play=diceSound.play();if(play&&play.catch)play.catch(function(){});
+  }catch(e){}
+}
+function sndBoom(){if(settings.sound!==false&&window.Android&&Android.playSound)Android.playSound('boom')}
 var toastTimer;
 function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show')},1800)}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -367,6 +386,7 @@ function renderChips(active){
   requestAnimationFrame(positionCategoryPill);
 }
 window.addEventListener('resize',function(){positionCategoryPill();moveNavPill()});
+document.addEventListener('visibilitychange',function(){if(document.hidden)stopDiceSound()});
 var homeCategory='全部',homePage=0,HOME_PAGE_SIZE=6;
 function renderGrid(cat,page){
   if(cat!==homeCategory){homeCategory=cat;homePage=0}
@@ -407,13 +427,14 @@ document.getElementById('mainNav').onclick=function(e){
   moveNavPill();
   document.getElementById('view-home').classList.toggle('on',v==='home');
   document.getElementById('view-settings').classList.toggle('on',v==='settings');
+  document.getElementById('view-wallpapers').classList.toggle('on',v==='wallpapers');
   document.body.classList.toggle('home-screen',v==='home');
   document.getElementById('cardControls').open=false;
   window.scrollTo(0,0);requestAnimationFrame(positionCategoryPill);buzz(10);
 };
 document.querySelectorAll('.sw').forEach(function(sw){
   var k=sw.dataset.set;sw.classList.toggle('on',k==='sound'?settings[k]!==false:!!settings[k]);
-  sw.onclick=function(){settings[k]=settings[k]!==true;sw.classList.toggle('on',settings[k]);saveSettings();if(settings[k])buzz(15);else if(navigator.vibrate)navigator.vibrate(0)};
+  sw.onclick=function(){settings[k]=settings[k]!==true;sw.classList.toggle('on',settings[k]);saveSettings();if(k==='sound'&&!settings.sound)stopDiceSound();if(settings[k])buzz(15);else if(navigator.vibrate)navigator.vibrate(0)};
 });
 
 /* ===== 通用：骰子 / 名单 / 开局设置 ===== */
@@ -428,7 +449,7 @@ var G=null,gameTimers=new Set();
 function gameTimeout(fn,ms){var id=setTimeout(function(){gameTimers.delete(id);fn()},ms);gameTimers.add(id);return id}
 function gameInterval(fn,ms){var id=setInterval(fn,ms);gameTimers.add(id);return id}
 function stopGameInterval(id){clearInterval(id);gameTimers.delete(id)}
-function stopGameTimers(){gameTimers.forEach(function(id){clearTimeout(id);clearInterval(id)});gameTimers.clear();document.onmouseup=null}
+function stopGameTimers(){stopDiceSound();gameTimers.forEach(function(id){clearTimeout(id);clearInterval(id)});gameTimers.clear();document.onmouseup=null}
 function openGame(id){
   stopGameTimers();
   G=null;
@@ -446,7 +467,7 @@ function openGame(id){
 }
 window.__back=function(){
   if(document.body.classList.contains('ingame')){exitGame();return true}
-  if(document.getElementById('view-settings').classList.contains('on')){
+  if(document.getElementById('view-settings').classList.contains('on')||document.getElementById('view-wallpapers').classList.contains('on')){
     document.querySelector('#mainNav button[data-view="home"]').click();return true}
   return false;
 };
@@ -541,7 +562,7 @@ var DiceGame={
     sndDice();buzz([50,40,50,40,80]);
     gameTimeout(function(){
       G.dice=[rollDie(),rollDie(),rollDie(),rollDie(),rollDie()];
-      G.state='covered';buzz(40);DiceGame.render();
+      G.state='covered';stopDiceSound();buzz(40);DiceGame.render();
     },1000);
   }
 };
@@ -974,7 +995,7 @@ var D789Game={
     if(auto!==false)gameTimeout(D789Game.roll,250);
   },
   roll:function(){
-    var btn=document.querySelector('[data-act="roll"]');if(!btn||btn.disabled)return;btn.disabled=true;sndDice();buzz(60);
+    var btn=document.querySelector('[data-act="roll"]');if(!btn||btn.disabled)return;btn.disabled=true;buzz(60);
     var zone=document.getElementById('shakeZone');zone.classList.add('tumbling');
     var iv=gameInterval(function(){zone.innerHTML=diceRowHTML([rollDie(),rollDie()])},110);
     gameTimeout(function(){

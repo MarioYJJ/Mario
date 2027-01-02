@@ -1,6 +1,8 @@
 (function(){
 'use strict';
 var list=[
+ {id:'retro-night',name:'夜场复古',src:'wallpapers/retro-night.webp',dim:20},
+ {id:'midnight-blue',name:'午夜蓝涂鸦',src:'wallpapers/midnight-blue.webp',dim:20},
  {id:'chalk',name:'黑板涂鸦',src:'wallpapers/chalk.png',dim:60},
  {id:'charcoal',name:'炭灰速写',src:'wallpapers/charcoal.png',dim:60},
  {id:'pencil',name:'复古铅笔画',src:'wallpapers/pencil.png',dim:60},

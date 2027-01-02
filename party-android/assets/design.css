@@ -281,3 +281,17 @@ body.home-screen .nav{bottom:calc(12px + env(safe-area-inset-bottom))}
   body.home-screen.preview-icons .card .orb{width:32px;height:32px;margin-bottom:4px}
   body.home-screen.preview-icons .card .orb svg{width:24px;height:24px}
 }
+
+/* v1.3.5: dedicated wallpapers navigation and portrait previews */
+.nav{width:min(330px,calc(100% - 30px))}
+.nav button{min-width:0;padding-left:8px;padding-right:8px}
+#view-wallpapers.on{padding-top:18px}
+#view-wallpapers .wall-section{margin-top:12px;padding:14px}
+#view-wallpapers .wall-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}
+#view-wallpapers .wall-thumb{aspect-ratio:9/16;border-radius:12px}
+#view-wallpapers .wall-label{font-size:12px}
+#view-wallpapers .setrow{margin-bottom:0}
+.wall-adjust{margin-top:16px;padding-top:14px;border-top:1px solid #ffffff26}
+.wall-adjust label{display:flex;justify-content:space-between;font-size:14px;color:#ffffffe0}
+.wall-adjust input{display:block;width:100%;height:40px;accent-color:#c9f1dc}
+#view-settings.on{padding-top:20px}
